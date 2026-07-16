@@ -188,8 +188,31 @@ supported equal — the write-up should say so.
 
 ## Evaluation (`eval/`)
 
-Ground truth is auto-derived from Fashionpedia's attribute annotations — legitimate, because
-those labels are never visible to the retrieval path.
+Ground truth is derived from Fashionpedia's annotations — legitimate, because those labels are
+never visible to the retrieval path.
+
+**Verified against the real annotation file** (1,158 images, 8,781 annotations, 46 categories,
+294 attributes):
+
+- **Garment type ground truth is free and exact.** Every annotation carries a `category_id`
+  from the 46-category space plus a ground-truth segmentation mask.
+- **Color ground truth does not exist.** None of the 294 attributes is a color — the ontology
+  covers silhouette, neckline, length, pattern, material, and 153 garment nicknames, but not
+  color. This invalidates the naive "derive ground truth from attribute labels" plan for the
+  compositional benchmark, which is the headline result.
+
+**Color labeling procedure.** Crop each garment using Fashionpedia's *ground-truth* mask, and
+have a VLM name the dominant color of the crop. These labels are the color ground truth.
+
+This is deliberately independent of the retrieval path: the pipeline derives color from LAB
+clustering over *predicted* masks, while ground truth comes from a VLM over *ground-truth*
+masks. Different masks, different mechanism — so the benchmark is not grading the color
+extractor against itself.
+
+**Labeler validation.** The VLM labeler is itself a model and can be wrong, so it gets
+measured: hand-verify a 100-crop random sample and report labeler agreement. Every downstream
+metric is bounded by that number, and the write-up states it explicitly rather than presenting
+VLM output as though it were truth.
 
 **Systems compared:**
 1. Vanilla CLIP (ViT-B/32) — the baseline the brief warns against
