@@ -92,3 +92,83 @@ def parse_with_rules(query: str) -> ParsedQuery:
 
     return ParsedQuery(raw=query, garments=garments, scene=scene,
                        formality=formality, parser="rules")
+
+
+_PARSE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "garments": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "category": {"type": "string"},
+                    "color": {"type": ["string", "null"]},
+                },
+                "required": ["category", "color"],
+                "additionalProperties": False,
+            },
+        },
+        "scene": {"type": ["string", "null"],
+                  "enum": ["office", "street", "park", "home", "studio", "runway", None]},
+        "formality": {"type": ["number", "null"]},
+    },
+    "required": ["garments", "scene", "formality"],
+    "additionalProperties": False,
+}
+
+_PARSE_PROMPT = """Extract structured search constraints from a fashion image query.
+
+Query: "{query}"
+
+Rules:
+- One entry per garment mentioned. Use a single common noun: "shirt", "tie",
+  "raincoat", "pants", "dress".
+- Bind each colour to the garment it modifies. "a red tie and a white shirt"
+  means the tie is red and the shirt is white -- never swap them.
+- color must be one of: {colors}. If the query names no colour for a garment,
+  or names one outside that list, use null.
+- scene: office, street, park, home, studio, runway, or null.
+- formality: 0.0 (very casual) to 1.0 (very formal), or null if not implied.
+  "business attire" ~ 0.9. "casual weekend" ~ 0.1.
+- Infer implied garments from style words only when strongly implied. Do not invent.
+
+Return JSON only."""
+
+
+def parse_query(query: str, llm=None) -> ParsedQuery:
+    """Parse with the LLM, falling back to rules on any failure."""
+    if llm is None:
+        return parse_with_rules(query)
+    try:
+        raw = llm.json(
+            _PARSE_PROMPT.format(query=query, colors=", ".join(sorted(_COLOR_WORDS))),
+            _PARSE_SCHEMA,
+        )
+        return _validate(query, raw)
+    except Exception:
+        return parse_with_rules(query)
+
+
+def _validate(query: str, raw: dict) -> ParsedQuery:
+    """Trust nothing the model returns; a bad parse must degrade, not corrupt."""
+    if not isinstance(raw, dict) or "garments" not in raw:
+        raise ValueError("missing garments")
+    garments = []
+    for g in raw["garments"]:
+        cat = str(g["category"]).strip().lower()
+        if not cat:
+            continue
+        color = g.get("color")
+        color = _canonical_color(str(color)) if color else None
+        garments.append(GarmentSlot(category=cat, color=color))
+
+    scene = raw.get("scene")
+    scene = str(scene).lower() if scene in _SCENES else None
+
+    formality = raw.get("formality")
+    if formality is not None:
+        formality = min(1.0, max(0.0, float(formality)))
+
+    return ParsedQuery(raw=query, garments=garments, scene=scene,
+                       formality=formality, parser="llm")
