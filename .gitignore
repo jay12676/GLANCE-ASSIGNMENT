@@ -1,0 +1,12 @@
+data/raw/
+data/images/
+data/qdrant/
+*.zip
+*.pth
+*.pt
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+outputs/
