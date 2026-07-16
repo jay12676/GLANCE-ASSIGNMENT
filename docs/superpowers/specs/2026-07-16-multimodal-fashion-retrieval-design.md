@@ -49,8 +49,13 @@ either the region pipeline or the evaluation ground truth.
 
 Fashionpedia is overwhelmingly studio, runway, and plain-background imagery. It cannot answer
 two of the five graded queries ("inside a modern office", "sitting on a park bench"). We
-therefore blend in ~300 images sourced via the **Pexels API** (free tier, 200 req/hr) across
-four environment buckets: office interiors, urban streets, parks, and home settings.
+therefore blend in ~300 images sourced via the **Unsplash API** (Demo tier, 50 req/hr,
+`per_page` capped at 30) across four environment buckets: office interiors, urban streets,
+parks, and home settings. Roughly 15 paged requests are needed, comfortably inside the limit.
+
+The image source is behind an interface (`fetch(query, n) -> [images]`) with the provider
+chosen by config, so swapping Unsplash for Pexels or Openverse is a config change, not a
+rewrite. Pexels was the original choice; its key-generation endpoint was down at build time.
 
 Final corpus: ~1,000–1,400 images.
 
@@ -217,7 +222,7 @@ assumption. Config lives in one place.
   in 4 GB; batch size and input resolution are the OOM knobs if we hit them.
 - 159 GB free disk.
 - OpenRouter API key (supplied by user).
-- Pexels API key (supplied by user).
+- Unsplash Access Key (supplied by user).
 
 ## Risks
 
