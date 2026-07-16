@@ -77,42 +77,82 @@ def crop_gt_region(image: Image.Image, mask: np.ndarray) -> Image.Image:
     return Image.fromarray(box)
 
 
-def label_corpus(min_area_frac: float = 0.02, limit: int | None = None) -> dict:
-    """Label every sufficiently large GT garment region. Cached and resumable."""
+def _crops_to_label(min_area_frac: float, limit: int | None) -> tuple[list[dict], dict]:
+    """Rasterise GT masks and write one crop per garment. CPU-bound, done once."""
     from tqdm import tqdm
 
     from fashion_retrieval.indexer.fashionpedia import (extract_images, gt_regions_for_image,
                                                         load_annotations)
-    from fashion_retrieval.llm import OpenRouterLLM
 
     ann = load_annotations()
     paths = extract_images()
-    llm = OpenRouterLLM()
-    cache = ColorLabelCache()
     tmp = config.CACHE / "gt_crops"
     tmp.mkdir(parents=True, exist_ok=True)
 
     images = ann.images[:limit] if limit else ann.images
-    labels: dict[str, list[dict]] = {}
-    for meta in tqdm(images, desc="labelling colours"):
+    jobs = []
+    for meta in tqdm(images, desc="cropping GT regions"):
         img_id = meta["id"]
         if img_id not in paths:
             continue
-        image = Image.open(paths[img_id]).convert("RGB")
-        out = []
+        image = None
         for i, region in enumerate(gt_regions_for_image(ann, img_id)):
             if region.mask.mean() < min_area_frac:
                 continue
-            key = f"{img_id}#{i}"
             crop_path = tmp / f"{img_id}_{i}.jpg"
             if not crop_path.exists():
+                if image is None:
+                    image = Image.open(paths[img_id]).convert("RGB")
                 crop_gt_region(image, region.mask).save(crop_path, quality=85)
-            color = cache.get_or_label(key, crop_path, llm)
-            if color:
-                out.append({"category": region.category, "color": color,
-                            "area_frac": float(region.mask.mean())})
-        if out:
-            labels[f"fp_{img_id}"] = out
+            jobs.append({"key": f"{img_id}#{i}", "image_id": f"fp_{img_id}",
+                         "crop": crop_path, "category": region.category,
+                         "area_frac": float(region.mask.mean())})
+    return jobs, ann
+
+
+def label_corpus(min_area_frac: float = 0.02, limit: int | None = None,
+                 workers: int = 12) -> dict:
+    """Label every sufficiently large GT garment region. Cached and resumable.
+
+    The VLM calls are independent and network-bound, so they run concurrently:
+    sequentially this is ~3000 calls at ~2s each (near two hours), which is all
+    latency and no compute. Cropping stays single-threaded -- it is CPU work and
+    only happens once.
+    """
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    from tqdm import tqdm
+
+    from fashion_retrieval.llm import OpenRouterLLM
+
+    jobs, _ = _crops_to_label(min_area_frac, limit)
+    cache = ColorLabelCache()
+    llm = OpenRouterLLM()
+
+    todo = [j for j in jobs if j["key"] not in cache.data]
+    print(f"{len(jobs) - len(todo)} cached, {len(todo)} to label")
+
+    if todo:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {pool.submit(label_crop, j["crop"], llm): j for j in todo}
+            done = 0
+            for fut in tqdm(as_completed(futures), total=len(futures), desc="labelling"):
+                job = futures[fut]
+                try:
+                    cache.data[job["key"]] = fut.result()
+                except Exception:
+                    cache.data[job["key"]] = None
+                done += 1
+                if done % 100 == 0:  # checkpoint: a crash must not lose paid work
+                    cache.flush()
+        cache.flush()
+
+    labels: dict[str, list[dict]] = {}
+    for j in jobs:
+        color = cache.data.get(j["key"])
+        if color:
+            labels.setdefault(j["image_id"], []).append(
+                {"category": j["category"], "color": color, "area_frac": j["area_frac"]})
 
     dest = config.CACHE / "color_ground_truth.json"
     dest.write_text(json.dumps(labels, indent=1), encoding="utf-8")

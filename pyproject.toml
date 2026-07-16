@@ -1,0 +1,18 @@
+[project]
+name = "fashion-retrieval"
+version = "0.1.0"
+description = "Multimodal fashion & context retrieval with compositional reranking"
+requires-python = ">=3.12"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["fashion_retrieval", "fashion_retrieval.indexer",
+            "fashion_retrieval.retriever", "fashion_retrieval.evaluation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"

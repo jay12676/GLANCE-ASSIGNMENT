@@ -11,3 +11,4 @@ __pycache__/
 venv/
 outputs/
 build.log
+label.log
