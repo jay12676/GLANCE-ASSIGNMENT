@@ -49,13 +49,25 @@ either the region pipeline or the evaluation ground truth.
 
 Fashionpedia is overwhelmingly studio, runway, and plain-background imagery. It cannot answer
 two of the five graded queries ("inside a modern office", "sitting on a park bench"). We
-therefore blend in ~300 images sourced via the **Unsplash API** (Demo tier, 50 req/hr,
-`per_page` capped at 30) across four environment buckets: office interiors, urban streets,
-parks, and home settings. Roughly 15 paged requests are needed, comfortably inside the limit.
+therefore blend in ~300 images sourced via the **Openverse API** across four environment
+buckets: office interiors, urban streets, parks, and home settings.
 
-The image source is behind an interface (`fetch(query, n) -> [images]`) with the provider
-chosen by config, so swapping Unsplash for Pexels or Openverse is a config change, not a
-rewrite. Pexels was the original choice; its key-generation endpoint was down at build time.
+Openverse requires **no API key and no registration** (verified: anonymous `GET
+api.openverse.org/v1/images/` returns HTTP 200). We filter to `license=cc0,by` and persist
+each image's license, creator, and source URL alongside it, so attribution is mechanical.
+
+The image source sits behind an interface (`fetch(query, n) -> [ImageRef]`) with the provider
+chosen by config, so swapping providers is a config change, not a rewrite.
+
+**Why not Unsplash or Pexels — this reasoning belongs in the write-up.** Pexels was the first
+choice; its key-generation endpoint was erroring. The Unsplash *Lite Dataset* looked ideal
+(25k images, keyword metadata, no key) but its TERMS §3.A forbids disclosing or publishing
+any portion of the data, and §2.A scopes the grant to *internal* model training. Since the
+deliverable is a PDF of retrieved image grids plus a public repo, that license is
+disqualifying — and it bites hardest on the location queries, where the context images *are*
+the result worth showing. Note the Unsplash Dataset TERMS and the Unsplash photo License are
+different documents with materially different permissions; conflating them is an easy mistake.
+Openverse's CC0/CC-BY images carry no such restriction.
 
 Final corpus: ~1,000–1,400 images.
 
@@ -221,8 +233,7 @@ assumption. Config lives in one place.
   with the CUDA build.** FashionCLIP (605 MB) and SegFormer-B3 (189 MB) fit resident together
   in 4 GB; batch size and input resolution are the OOM knobs if we hit them.
 - 159 GB free disk.
-- OpenRouter API key (supplied by user).
-- Unsplash Access Key (supplied by user).
+- OpenRouter API key (supplied by user). The only credential the project requires.
 
 ## Risks
 
@@ -232,6 +243,8 @@ assumption. Config lives in one place.
 | Segmenter misses garments in Pexels images (full-body, cluttered) | Scene + caption signals still carry those images; region pipeline degrades gracefully to zero regions. |
 | LAB color naming fails on patterns/multicolor | Store top-2 clusters per region; treat low-purity regions as color-agnostic rather than forcing a label. |
 | Indexing time on a laptop GPU | Corpus is ~1.4k images, not 46k. Cache aggressively; make indexing resumable. |
+| Openverse anonymous rate limits are undocumented and may be tight | Download script is resumable and caches to disk. If throttled, register for a free key (email only, no approval) to lift limits. |
+| Openverse image quality is Flickr-grade, not stock-polished | Over-fetch and filter: require a person to be present via a zero-shot check before admitting an image to the corpus. |
 
 ## Out of scope
 
