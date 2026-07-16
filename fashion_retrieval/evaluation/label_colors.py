@@ -39,14 +39,27 @@ _PROMPT = ("This image shows one garment cut out on a black background. "
            "answer 'multicolored'. Judge only the garment, never the black background.")
 
 
+class LabellerUnavailable(RuntimeError):
+    """The labeller could not answer -- as opposed to answering 'no dominant colour'."""
+
+
 def label_crop(path: Path, llm, model: str | None = None) -> str | None:
+    """Return a colour name, or None when the garment genuinely has no dominant
+    colour. Raises LabellerUnavailable if the API failed.
+
+    The distinction is the whole point. Swallowing API errors as None silently
+    turns "the labeller is broken" into "this garment is patterned", and the
+    ground truth quietly fills with abstentions that are really outages. That
+    happened: an OpenRouter 402 (out of credits) wrote 2042 false abstentions
+    and cut the benchmark from 751 regions to 127, with no error raised.
+    """
     try:
         out = llm.json(_PROMPT, _SCHEMA, model=model or config.CAPTION_MODEL,
                        image_b64=encode_image(path, max_side=256))
-        color = str(out["color"]).strip().lower()
-        return color if color in _VALID else None
-    except Exception:
-        return None
+    except Exception as e:
+        raise LabellerUnavailable(f"{type(e).__name__}: {e}") from e
+    color = str(out["color"]).strip().lower()
+    return color if color in _VALID else None  # a real abstention
 
 
 class ColorLabelCache:
@@ -133,6 +146,7 @@ def label_corpus(min_area_frac: float = 0.02, limit: int | None = None,
     print(f"{len(jobs) - len(todo)} cached, {len(todo)} to label")
 
     if todo:
+        failures = 0
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futures = {pool.submit(label_crop, j["crop"], llm): j for j in todo}
             done = 0
@@ -140,12 +154,22 @@ def label_corpus(min_area_frac: float = 0.02, limit: int | None = None,
                 job = futures[fut]
                 try:
                     cache.data[job["key"]] = fut.result()
-                except Exception:
-                    cache.data[job["key"]] = None
+                except LabellerUnavailable:
+                    # Do NOT cache this: an outage is not a label. Caching it
+                    # would bake an API failure into the ground truth forever.
+                    failures += 1
                 done += 1
                 if done % 100 == 0:  # checkpoint: a crash must not lose paid work
                     cache.flush()
         cache.flush()
+        if failures:
+            rate = failures / len(todo)
+            print(f"\nWARNING: labeller failed on {failures}/{len(todo)} crops ({rate:.0%}). "
+                  f"Those crops are NOT cached and will be retried on the next run.")
+            if rate > 0.2:
+                raise LabellerUnavailable(
+                    f"{rate:.0%} of labelling calls failed -- refusing to write ground truth "
+                    f"from a broken labeller. Check API credits/limits and re-run.")
 
     labels: dict[str, list[dict]] = {}
     for j in jobs:

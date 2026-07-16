@@ -1,12 +1,17 @@
-from fashion_retrieval.evaluation.label_colors import ColorLabelCache, label_crop
+import pytest
+
+from fashion_retrieval.evaluation.label_colors import (ColorLabelCache, LabellerUnavailable,
+                                                       label_crop)
 
 
 class FakeLLM:
-    def __init__(self, color="red"):
-        self.color, self.calls = color, 0
+    def __init__(self, color="red", fail=False):
+        self.color, self.fail, self.calls = color, fail, 0
 
     def json(self, prompt, schema, model=None, image_b64=None):
         self.calls += 1
+        if self.fail:
+            raise RuntimeError("Error code: 402 - Insufficient credits")
         return {"color": self.color}
 
 
@@ -48,3 +53,19 @@ def test_cache_persists_a_none_verdict(tmp_path):
     llm2 = FakeLLM()
     ColorLabelCache(p).get_or_label("k1", img, llm2)
     assert llm2.calls == 0
+
+
+def test_api_failure_raises_instead_of_looking_like_an_abstention(tmp_path):
+    """Regression, and the most consequential bug in the project.
+
+    label_crop swallowed every exception as None, so an OpenRouter 402 (out of
+    credits) was indistinguishable from "this garment is patterned". It wrote
+    2042 false abstentions and silently cut the benchmark from 751 regions to
+    127 -- no error, no crash, just quietly wrong ground truth."""
+    with pytest.raises(LabellerUnavailable):
+        label_crop(_jpeg(tmp_path / "a.jpg"), FakeLLM(fail=True))
+
+
+def test_a_real_abstention_is_still_none_not_an_error(tmp_path):
+    """The other half: a genuine 'no dominant colour' must NOT raise."""
+    assert label_crop(_jpeg(tmp_path / "a.jpg"), FakeLLM("multicolored")) is None
