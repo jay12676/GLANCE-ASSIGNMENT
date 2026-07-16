@@ -11,24 +11,37 @@ from __future__ import annotations
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
+from fashion_retrieval import config
 from fashion_retrieval.schema import GarmentSlot, Region
 
 # Fashionpedia/SegFormer category strings are comma-joined synonym lists
 # ("shirt, blouse"). A query says "shirt". Match on membership.
-_COLOR_NEIGHBOURS: dict[str, set[str]] = {
-    "red": {"maroon", "pink"},
-    "maroon": {"red", "brown"},
-    "blue": {"navy", "teal"},
-    "navy": {"blue", "black"},
-    "green": {"olive", "teal"},
-    "grey": {"black", "white"},
-    "beige": {"white", "brown"},
-    "brown": {"beige", "maroon"},
-    "purple": {"pink", "navy"},
-    "yellow": {"orange", "beige"},
-    "orange": {"yellow", "brown"},
-    "pink": {"red", "purple"},
-}
+def _symmetric(pairs: list[tuple[str, str]]) -> dict[str, set[str]]:
+    """Confusability is mutual: if a shaded blue garment can read as navy, then
+    a navy one can read as blue. Declaring pairs once and expanding both ways
+    stops colours from silently having no neighbours -- "black" and "teal" had
+    none when the map was hand-written per-key, so a "black" query got zero
+    credit for a navy region while "navy" got credit for a black one."""
+    out: dict[str, set[str]] = {}
+    for a, b in pairs:
+        out.setdefault(a, set()).add(b)
+        out.setdefault(b, set()).add(a)
+    return out
+
+
+# Colour pairs that shading, fabric, or white balance genuinely confuse.
+# Task 2 measured the drift: heavy shading pushes red towards maroon and
+# blue towards navy, because chroma collapses with lightness in sRGB.
+_COLOR_NEIGHBOURS: dict[str, set[str]] = _symmetric([
+    ("red", "maroon"), ("red", "pink"), ("maroon", "brown"),
+    ("blue", "navy"), ("blue", "teal"), ("navy", "black"),
+    ("green", "olive"), ("green", "teal"),
+    ("grey", "black"), ("grey", "white"),
+    ("beige", "white"), ("beige", "brown"),
+    ("purple", "pink"), ("purple", "navy"),
+    ("yellow", "orange"), ("yellow", "beige"),
+    ("orange", "brown"),
+])
 
 # Colour carries slightly more than category. Category is a coarse gate (the
 # region either is a shirt or isn't); colour is the discriminative signal that
@@ -39,7 +52,7 @@ _COLOR_NEIGHBOURS: dict[str, set[str]] = {
 # still sum to 1.0, so an exact match scores 1.0.
 _W_CATEGORY = 0.45
 _W_COLOR = 0.55
-_NEIGHBOUR_CREDIT = 0.45
+_NEIGHBOUR_CREDIT = 0.65  # must exceed _UNSURE_CREDIT: see _color_score
 _UNSURE_CREDIT = 0.5  # a region we can't colour-name shouldn't count as a wrong colour
 
 
@@ -54,15 +67,26 @@ def category_matches(slot_category: str, region_category: str) -> bool:
 
 
 def _color_score(want: str | None, got: str | None, confidence: float) -> float:
+    """How well a region's colour answers a slot's colour constraint.
+
+    Ordering that must hold at every confidence:
+        exact (1.0) > neighbour > abstain (0.5) > wrong (-> 0.0)
+
+    Neighbour credit sits ABOVE abstention deliberately. A region we
+    confidently read as "navy" is better evidence for a "blue" query than a
+    region we could not name at all -- ranking it below abstention would have
+    punished the model for knowing something.
+    """
     if want is None:
         return 1.0            # slot doesn't constrain colour
     if got is None:
         return _UNSURE_CREDIT
-    if confidence < 0.35:
+    if confidence < config.COLOR_PURITY_MIN:
         return _UNSURE_CREDIT  # patterned/multicolour: honest abstention
     if want == got:
         return 1.0
     if got in _COLOR_NEIGHBOURS.get(want, set()):
+        # Confident neighbour -> _NEIGHBOUR_CREDIT; unsure -> back toward abstention.
         return _NEIGHBOUR_CREDIT * confidence + _UNSURE_CREDIT * (1 - confidence)
     return (1.0 - confidence) * _UNSURE_CREDIT
 
