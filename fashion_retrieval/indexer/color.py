@@ -58,9 +58,22 @@ def rgb_to_lab(rgb: np.ndarray) -> np.ndarray:
 _ANCHOR_NAMES = list(COLOR_ANCHORS.keys())
 _ANCHOR_LAB = rgb_to_lab(np.array([list(COLOR_ANCHORS.values())], dtype=np.uint8))[0]
 
+# Downweight L* when matching anchors: a crude nod to colour constancy.
+# Shading moves lightness far more than it moves hue, and the pairs we most
+# need to keep apart -- blue/navy, red/maroon -- differ mainly in L*. With
+# equal weights a shaded blue garment names itself "navy". Hue and chroma
+# survive illumination changes better, so they should carry more of the
+# decision. Achromatic anchors (black/grey/white) all sit at a*=b*=0, so
+# they stay separable by L* alone for any weight above zero.
+# 0.7 was chosen by checking both failure directions: lower (0.3) starts
+# calling shaded blue "purple"; higher (1.0) is the original bug.
+_L_WEIGHT = 0.7
+_AXIS_WEIGHTS = np.array([_L_WEIGHT, 1.0, 1.0])
+
 
 def _nearest_anchor(lab: np.ndarray) -> str:
-    return _ANCHOR_NAMES[int(np.argmin(np.linalg.norm(_ANCHOR_LAB - lab, axis=1)))]
+    d = np.linalg.norm((_ANCHOR_LAB - lab) * _AXIS_WEIGHTS, axis=1)
+    return _ANCHOR_NAMES[int(np.argmin(d))]
 
 
 def name_color(image_rgb: np.ndarray, mask: np.ndarray) -> tuple[str | None, float]:
@@ -86,6 +99,21 @@ def name_color(image_rgb: np.ndarray, mask: np.ndarray) -> tuple[str | None, flo
 
     km = KMeans(n_clusters=k, n_init=4, random_state=0).fit(lab)
     counts = np.bincount(km.labels_, minlength=k)
-    dominant = int(np.argmax(counts))
-    confidence = float(counts[dominant] / counts.sum())
-    return _nearest_anchor(km.cluster_centers_[dominant]), confidence
+
+    # Aggregate by ANCHOR, not by cluster. Real garments are shaded, so a
+    # single perceptual colour is split across several clusters -- a lit red
+    # sleeve and its shadow land in different clusters that both mean "red".
+    # Scoring per-cluster would report ~1/k confidence for an obviously
+    # monochrome garment and, worse, let the darkest cluster win the name
+    # (a shaded red garment came out "maroon" at 0.34 confidence, below the
+    # colour-agnostic threshold). Summing pixel share per anchor asks the
+    # question we actually care about: how much of this garment reads as one
+    # colour word?
+    share: dict[str, float] = {}
+    for centre, count in zip(km.cluster_centers_, counts):
+        anchor = _nearest_anchor(centre)
+        share[anchor] = share.get(anchor, 0.0) + float(count)
+
+    total = float(counts.sum())
+    best = max(share, key=share.get)
+    return best, share[best] / total
