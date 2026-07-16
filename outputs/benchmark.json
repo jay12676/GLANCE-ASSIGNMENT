@@ -1,0 +1,166 @@
+{
+ "attribute": [
+  {
+   "system": "vanilla_clip",
+   "n_queries": 75,
+   "p@5": 0.1786666666666666,
+   "p@10": 0.12266666666666659,
+   "mrr": 0.38317989417989406
+  },
+  {
+   "system": "fashionclip_only",
+   "n_queries": 75,
+   "p@5": 0.18133333333333324,
+   "p@10": 0.1373333333333333,
+   "mrr": 0.4062328042328042
+  },
+  {
+   "system": "full_pipeline",
+   "n_queries": 75,
+   "p@5": 0.19199999999999992,
+   "p@10": 0.14933333333333326,
+   "mrr": 0.4183650793650794
+  }
+ ],
+ "compositional": [
+  {
+   "system": "vanilla_clip",
+   "n_pairs": 121,
+   "accuracy": 0.024793388429752067,
+   "correct_hit_rate": 0.2892561983471074,
+   "swap_reject_rate": 0.7107438016528925
+  },
+  {
+   "system": "fashionclip_only",
+   "n_pairs": 121,
+   "accuracy": 0.08264462809917356,
+   "correct_hit_rate": 0.30578512396694213,
+   "swap_reject_rate": 0.7603305785123967
+  },
+  {
+   "system": "full_pipeline",
+   "n_pairs": 121,
+   "accuracy": 0.256198347107438,
+   "correct_hit_rate": 0.36363636363636365,
+   "swap_reject_rate": 0.8925619834710744
+  }
+ ],
+ "eval_queries": {
+  "A person in a bright yellow raincoat.": {
+   "vanilla_clip": [
+    "fp_12889",
+    "fp_10566",
+    "fp_17610",
+    "fp_9147",
+    "fp_16932"
+   ],
+   "fashionclip_only": [
+    "fp_12889",
+    "fp_17610",
+    "fp_10747",
+    "fp_17087",
+    "fp_10566"
+   ],
+   "full_pipeline": [
+    "fp_12889",
+    "fp_17610",
+    "fp_10747",
+    "fp_17087",
+    "fp_10566"
+   ]
+  },
+  "Professional business attire inside a modern office.": {
+   "vanilla_clip": [
+    "openverse_bf6c9756-0baa-40e1-b091-e513dddb1926",
+    "openverse_1abf2e51-a3d0-4abe-969b-34b63fc91f29",
+    "openverse_a746c40e-fc6c-49fa-b35c-c272d082ae38",
+    "openverse_9d1d9661-8627-4fc4-b33d-1f1896eadbf9",
+    "openverse_4a407bb7-49bf-4b96-98ef-df0cbc35e712"
+   ],
+   "fashionclip_only": [
+    "fp_13395",
+    "openverse_9d1d9661-8627-4fc4-b33d-1f1896eadbf9",
+    "fp_9880",
+    "openverse_68c8fc15-0c6f-4fc0-931b-c2666b599148",
+    "fp_10184"
+   ],
+   "full_pipeline": [
+    "openverse_852945d5-a057-40eb-a6bf-9e2598922521",
+    "openverse_9d1d9661-8627-4fc4-b33d-1f1896eadbf9",
+    "openverse_74b958aa-534a-4216-85d0-b426238ae93f",
+    "openverse_b77e4d22-3de9-46d0-82e1-cd335c37ec9e",
+    "openverse_1abf2e51-a3d0-4abe-969b-34b63fc91f29"
+   ]
+  },
+  "Someone wearing a blue shirt sitting on a park bench.": {
+   "vanilla_clip": [
+    "openverse_eed83779-a6e3-47d3-bb9e-a345a9d49b66",
+    "openverse_bcf211ac-d504-4326-b12c-8b52e68cc112",
+    "openverse_19a4900f-b8a3-499f-8073-d349e17d0890",
+    "openverse_9c87446c-b604-4e75-a2fd-a881dc5258d1",
+    "openverse_c645b918-bf07-4df1-b3ae-91e58d233e9f"
+   ],
+   "fashionclip_only": [
+    "openverse_f9f58ad4-ac8c-4dec-9bdd-59d3faae5b95",
+    "openverse_086695a7-ab1b-4c13-917e-523a98d611b4",
+    "openverse_19a4900f-b8a3-499f-8073-d349e17d0890",
+    "openverse_46cc2e42-fd72-43a1-be04-40d68f150a55",
+    "openverse_eed83779-a6e3-47d3-bb9e-a345a9d49b66"
+   ],
+   "full_pipeline": [
+    "fp_11791",
+    "openverse_46cc2e42-fd72-43a1-be04-40d68f150a55",
+    "openverse_fc918ae6-3de7-49ca-9e64-6eada9cea846",
+    "openverse_0ae32cc7-5555-42fe-9d8f-c1e425c92ad5",
+    "openverse_e22a4377-9989-45e0-9c08-e1640525c14c"
+   ]
+  },
+  "Casual weekend outfit for a city walk.": {
+   "vanilla_clip": [
+    "fp_9575",
+    "fp_13557",
+    "fp_17449",
+    "fp_10000",
+    "fp_17195"
+   ],
+   "fashionclip_only": [
+    "fp_20458",
+    "fp_9481",
+    "fp_16006",
+    "fp_17050",
+    "fp_10544"
+   ],
+   "full_pipeline": [
+    "fp_20458",
+    "fp_16006",
+    "fp_10904",
+    "fp_10678",
+    "fp_17609"
+   ]
+  },
+  "A red tie and a white shirt in a formal setting.": {
+   "vanilla_clip": [
+    "openverse_1abf2e51-a3d0-4abe-969b-34b63fc91f29",
+    "fp_10395",
+    "fp_2083",
+    "openverse_68c8fc15-0c6f-4fc0-931b-c2666b599148",
+    "openverse_854efb21-93e4-4b4d-b892-bdead39bf377"
+   ],
+   "fashionclip_only": [
+    "fp_15486",
+    "fp_10149",
+    "fp_10820",
+    "openverse_1abf2e51-a3d0-4abe-969b-34b63fc91f29",
+    "openverse_68c8fc15-0c6f-4fc0-931b-c2666b599148"
+   ],
+   "full_pipeline": [
+    "openverse_1abf2e51-a3d0-4abe-969b-34b63fc91f29",
+    "openverse_852945d5-a057-40eb-a6bf-9e2598922521",
+    "fp_10149",
+    "fp_10395",
+    "fp_18745"
+   ]
+  }
+ },
+ "corpus_size": 1455
+}
