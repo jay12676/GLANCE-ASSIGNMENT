@@ -60,12 +60,34 @@ def parse_results(payload: dict, bucket: str) -> list[ImageRef]:
     return out
 
 
+# Openverse allows 20 searches/minute anonymously. Self-throttle to just under
+# that: exponential backoff cannot recover from a per-minute limit, because the
+# window doesn't reset on retry -- it just burns attempts.
+_MIN_INTERVAL = 3.2
+_last_request = 0.0
+
+
 def _get(url: str, retries: int = 3) -> dict:
+    global _last_request
     for attempt in range(retries):
+        wait = _MIN_INTERVAL - (time.monotonic() - _last_request)
+        if wait > 0:
+            time.sleep(wait)
+        _last_request = time.monotonic()
         try:
             req = urllib.request.Request(url, headers={"User-Agent": _UA})
             with urllib.request.urlopen(req, timeout=45) as r:
                 return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            # Openverse answers a burst breach with 403, not 429 -- a valid
+            # request from a UA it otherwise accepts. Treat both as throttling
+            # and wait the window out; retrying sooner just burns attempts.
+            if e.code in (429, 403):
+                time.sleep(30)
+                continue
+            if attempt == retries - 1:
+                raise
+            time.sleep(2 ** attempt)
         except Exception:
             if attempt == retries - 1:
                 raise
@@ -73,17 +95,53 @@ def _get(url: str, retries: int = 3) -> dict:
     return {}
 
 
+def diversify(refs: list[ImageRef], max_per_creator: int | None = None,
+              max_per_title: int | None = None) -> list[ImageRef]:
+    """Cap how many images any one creator or title contributes.
+
+    Openverse ranks by tag relevance, which rewards bulk uploaders. Without
+    caps the "home" bucket filled with 57 near-identical real-estate listings
+    from a single seller -- 75 images, 19 distinct titles, no people. A corpus
+    can hit its count target and still carry almost no variety.
+    """
+    max_per_creator = max_per_creator or config.MAX_PER_CREATOR
+    max_per_title = max_per_title or config.MAX_PER_TITLE
+    by_creator: dict[str, int] = {}
+    by_title: dict[str, int] = {}
+    out = []
+    for ref in refs:
+        creator = (ref.attribution.get("creator") or "").strip().lower()
+        title = ref.title.strip().lower()
+        if creator and by_creator.get(creator, 0) >= max_per_creator:
+            continue
+        if title and by_title.get(title, 0) >= max_per_title:
+            continue
+        by_creator[creator] = by_creator.get(creator, 0) + 1
+        by_title[title] = by_title.get(title, 0) + 1
+        out.append(ref)
+    return out
+
+
 def fetch_bucket(bucket: str, queries: list[str], target: int) -> list[ImageRef]:
+    """Fetch every query, then diversify, then trim.
+
+    Order matters: diversifying before trimming means the caps drop duplicates
+    rather than variety. Every query runs even once `target` is reachable --
+    stopping early let one query's near-duplicates fill the bucket.
+    """
     seen: dict[str, ImageRef] = {}
     for q in queries:
-        page = 1
-        while len(seen) < target and page <= 3:
-            for ref in parse_results(_get(build_search_url(q, page, 20)), bucket):
+        for page in (1, 2, 3):
+            try:
+                results = parse_results(_get(build_search_url(q, page, 20)), bucket)
+            except Exception as e:
+                # A throttle or a dropped connection must not discard the pages
+                # already collected -- this is a multi-minute throttled crawl.
+                print(f"  openverse: {bucket}/{q!r} page {page} failed ({e}); continuing")
+                continue
+            for ref in results:
                 seen.setdefault(ref.image_id, ref)
-            page += 1
-        if len(seen) >= target:
-            break
-    return list(seen.values())[:target]
+    return diversify(list(seen.values()))[:target]
 
 
 def download(refs: list[ImageRef], dest: Path | None = None) -> dict[str, Path]:

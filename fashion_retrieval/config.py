@@ -44,14 +44,30 @@ FORMALITY_PROMPTS = ("formal professional business attire", "casual relaxed ever
 
 OPENVERSE_API = "https://api.openverse.org/v1/images/"
 OPENVERSE_LICENSES = "cc0,by"
+# Queries are deliberately people-first ("man", "woman", "portrait"), not
+# place-first. Place-first phrasing returned empty rooms: "person relaxing at
+# home living room" filled the home bucket with real-estate listings -- 57 of
+# 75 images from one seller, 0 of 8 sampled containing a person. Openverse
+# ranks on tags, and a photo of a sofa is tagged "home" far more strongly than
+# a photo of someone sitting on one.
 CONTEXT_QUERIES = {
-    "office": ["people working modern office", "business meeting office interior",
-               "person at desk office"],
-    "street": ["person walking city street", "people urban street fashion",
-               "pedestrian crossing street city"],
-    "park": ["person sitting park bench", "people walking in park",
-             "friends picnic park outdoors"],
-    "home": ["person relaxing at home living room", "people at home kitchen",
-             "person reading sofa home"],
+    "office": ["man woman working office desk", "business people meeting office",
+               "woman office worker portrait", "man in suit office interior",
+               "colleagues talking office"],
+    "street": ["man walking city street", "woman street style fashion",
+               "people crossing street city", "pedestrians sidewalk urban",
+               "street photography people city"],
+    "park": ["man woman sitting park bench", "people walking park path",
+             "friends picnic park grass", "woman portrait park outdoors",
+             "family park sunny day"],
+    "home": ["woman sitting sofa living room", "man reading book home couch",
+             "people cooking kitchen home", "person relaxing indoors home portrait",
+             "family living room together"],
 }
 CONTEXT_TARGET_PER_BUCKET = 75
+
+# Openverse surfaces near-duplicate uploads from single accounts (a realtor's
+# listing set, a museum's photo series). Without caps the corpus looks large
+# but carries almost no variety.
+MAX_PER_CREATOR = 6
+MAX_PER_TITLE = 2
