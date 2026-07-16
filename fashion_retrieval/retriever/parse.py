@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 
+from fashion_retrieval import config
 from fashion_retrieval.indexer.color import COLOR_ANCHORS
 from fashion_retrieval.schema import GarmentSlot, ParsedQuery
 
@@ -58,7 +59,10 @@ def parse_with_rules(query: str) -> ParsedQuery:
     text = query.lower()
     tokens = re.findall(r"[a-z\-]+", text)
 
-    garments: list[GarmentSlot] = []
+    # Collect (position, slot) so results come out in QUERY order. Iterating
+    # _GARMENTS (sorted longest-first, so "t-shirt" beats "shirt") would
+    # otherwise order slots by word length, which reads as arbitrary.
+    found: list[tuple[int, GarmentSlot]] = []
     consumed: set[int] = set()
     for phrase in _GARMENTS:
         parts = phrase.split()
@@ -78,11 +82,20 @@ def parse_with_rules(query: str) -> ParsedQuery:
                     color = c
                     break
                 break  # a non-color, non-modifier word breaks the binding
-            garments.append(GarmentSlot(category=phrase, color=color))
-            break
+            found.append((i, GarmentSlot(category=phrase, color=color)))
+            # No break: keep scanning. Breaking here capped each category at one
+            # slot, so "a red shirt and a blue shirt" silently lost the blue one
+            # -- dropping half of exactly the compositional query this project
+            # exists to answer.
+    garments = [slot for _, slot in sorted(found, key=lambda p: p[0])]
 
-    scene = next((name for name, kws in _SCENES.items()
-                  if any(re.search(rf"\b{re.escape(k)}\b", text) for k in kws)), None)
+    # Score every scene by keyword hits and take the best. `next(...)` returned
+    # the first match in dict order instead, so "walking on a city street to the
+    # office" resolved to office purely because office is declared first.
+    hits = {name: sum(bool(re.search(rf"\b{re.escape(k)}\b", text)) for k in kws)
+            for name, kws in _SCENES.items()}
+    best = max(hits, key=hits.get)
+    scene = best if hits[best] else None
 
     n_formal = sum(w in tokens for w in _FORMAL)
     n_casual = sum(w in tokens for w in _CASUAL)
@@ -163,8 +176,12 @@ def _validate(query: str, raw: dict) -> ParsedQuery:
         color = _canonical_color(str(color)) if color else None
         garments.append(GarmentSlot(category=cat, color=color))
 
+    # Validate against config.SCENE_NAMES -- the vocabulary the INDEX is tagged
+    # with -- not against _SCENES, which is only the rule parser's keyword table.
+    # They differ: _SCENES has no "runway", so the LLM was told runway was legal,
+    # returned it, and had it silently dropped here.
     scene = raw.get("scene")
-    scene = str(scene).lower() if scene in _SCENES else None
+    scene = str(scene).lower() if scene in config.SCENE_NAMES else None
 
     formality = raw.get("formality")
     if formality is not None:

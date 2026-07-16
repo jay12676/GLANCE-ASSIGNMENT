@@ -54,3 +54,19 @@ def test_normalises_unknown_color_to_none():
 def test_clamps_formality_into_range():
     llm = FakeLLM({"garments": [], "scene": None, "formality": 5.0})
     assert parse_query("x", llm=llm).formality == 1.0
+
+
+def test_accepts_every_scene_the_index_uses():
+    """Regression: _validate whitelisted against _SCENES (the rule parser's
+    keyword table, 5 entries) while the LLM schema and the index both use
+    config.SCENE_NAMES (6, including 'runway'). The LLM was told runway was
+    legal, returned it, and had it silently dropped."""
+    from fashion_retrieval import config
+    for scene in config.SCENE_NAMES:
+        llm = FakeLLM({"garments": [], "scene": scene, "formality": None})
+        assert parse_query("x", llm=llm).scene == scene, f"{scene} was dropped"
+
+
+def test_rejects_a_scene_outside_the_index_vocabulary():
+    llm = FakeLLM({"garments": [], "scene": "underwater", "formality": None})
+    assert parse_query("x", llm=llm).scene is None

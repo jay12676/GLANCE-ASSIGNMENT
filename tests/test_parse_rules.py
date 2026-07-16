@@ -46,3 +46,36 @@ def test_unknown_words_do_not_crash():
     q = parse_with_rules("xyzzy plugh frobnicate")
     assert q.garments == []
     assert q.scene is None
+
+
+# --- invariants found by adversarial probing ---
+
+def test_two_garments_of_the_same_category_both_survive():
+    """Regression: the loop broke after the first match per category, so
+    'a red shirt and a blue shirt' silently dropped the blue one -- losing half
+    of exactly the compositional query this project exists to answer."""
+    q = parse_with_rules("a red shirt and a blue shirt")
+    assert len(q.garments) == 2
+    assert {g.color for g in q.garments} == {"red", "blue"}
+
+
+def test_garments_come_out_in_query_order():
+    """Regression: slots were ordered by _GARMENTS word length, not by where
+    they appear in the query."""
+    q = parse_with_rules("a red tie and a white shirt")
+    assert [g.category for g in q.garments] == ["tie", "shirt"]
+
+
+def test_scene_picks_the_best_match_not_the_first_declared():
+    """Regression: next(...) returned the first scene in dict order, so a query
+    mentioning street twice still resolved to office because office is declared
+    first in _SCENES."""
+    q = parse_with_rules("walking down a busy city street, urban sidewalk")
+    assert q.scene == "street"
+
+
+def test_compositional_swap_parses_distinctly():
+    a = parse_with_rules("a red shirt and blue pants")
+    b = parse_with_rules("a blue shirt and red pants")
+    assert {(g.category, g.color) for g in a.garments} == {("shirt", "red"), ("pants", "blue")}
+    assert {(g.category, g.color) for g in b.garments} == {("shirt", "blue"), ("pants", "red")}
