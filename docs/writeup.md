@@ -2,7 +2,7 @@
 
 **Glance ML Internship Assignment**
 
-Repository: *(add GitHub link)*
+Repository: https://github.com/jay12676/GLANCE-ASSIGNMENT
 
 ---
 
