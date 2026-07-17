@@ -9,4 +9,8 @@ __pycache__/
 .env
 .venv/
 venv/
-outputs/
+# outputs/ is a deliverable (benchmark numbers + figures), so it is tracked
+build.log
+label.log
+label2.log
+bench.log

@@ -1,0 +1,4529 @@
+{
+ "fp_13297": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.0694461332684825
+  }
+ ],
+ "fp_18074": [
+  {
+   "category": "jacket",
+   "color": "maroon",
+   "area_frac": 0.1186178768382353
+  },
+  {
+   "category": "sleeve",
+   "color": "maroon",
+   "area_frac": 0.031192555147058824
+  }
+ ],
+ "fp_10330": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.14990377565982405
+  }
+ ],
+ "fp_9468": [
+  {
+   "category": "vest",
+   "color": "white",
+   "area_frac": 0.045524709035923754
+  },
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.29496912802419356
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.05421640166788856
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.061715313416422286
+  }
+ ],
+ "fp_17856": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "maroon",
+   "area_frac": 0.15216064453125
+  }
+ ],
+ "fp_19656": [
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.060866190890762464
+  },
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.06450467375366568
+  },
+  {
+   "category": "jacket",
+   "color": "white",
+   "area_frac": 0.3517729907441349
+  },
+  {
+   "category": "lapel",
+   "color": "white",
+   "area_frac": 0.07781141174853372
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.10638517228739003
+  }
+ ],
+ "fp_16962": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.033637788250366035
+  },
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.062023872163250365
+  },
+  {
+   "category": "jacket",
+   "color": "blue",
+   "area_frac": 0.190637010431918
+  }
+ ],
+ "fp_2083": [
+  {
+   "category": "lapel",
+   "color": "blue",
+   "area_frac": 0.03247392020497804
+  },
+  {
+   "category": "sleeve",
+   "color": "teal",
+   "area_frac": 0.045732579154465595
+  },
+  {
+   "category": "sleeve",
+   "color": "navy",
+   "area_frac": 0.02626281112737921
+  },
+  {
+   "category": "jacket",
+   "color": "blue",
+   "area_frac": 0.19419009654099562
+  },
+  {
+   "category": "shirt, blouse",
+   "color": "white",
+   "area_frac": 0.08508962069912153
+  }
+ ],
+ "fp_16508": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.3591158243218475
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.055347610428885634
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.0593598217558651
+  }
+ ],
+ "fp_11791": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.1322032287057522
+  }
+ ],
+ "fp_18927": [
+  {
+   "category": "shirt, blouse",
+   "color": "blue",
+   "area_frac": 0.02055951286764706
+  }
+ ],
+ "fp_9880": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.09663965272693997
+  },
+  {
+   "category": "jacket",
+   "color": "grey",
+   "area_frac": 0.16885523426061494
+  },
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.028273128660322108
+  },
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.03685343841508053
+  },
+  {
+   "category": "lapel",
+   "color": "grey",
+   "area_frac": 0.026744658217423133
+  },
+  {
+   "category": "shirt, blouse",
+   "color": "blue",
+   "area_frac": 0.0842488904648609
+  }
+ ],
+ "fp_9136": [
+  {
+   "category": "pants",
+   "color": "teal",
+   "area_frac": 0.11475698846348885
+  },
+  {
+   "category": "vest",
+   "color": "yellow",
+   "area_frac": 0.09465128993407708
+  }
+ ],
+ "fp_18008": [
+  {
+   "category": "jacket",
+   "color": "blue",
+   "area_frac": 0.06859420821114369
+  },
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.029727879857038123
+  }
+ ],
+ "fp_19829": [
+  {
+   "category": "pants",
+   "color": "white",
+   "area_frac": 0.068543507996633
+  },
+  {
+   "category": "jacket",
+   "color": "navy",
+   "area_frac": 0.08565143623737374
+  },
+  {
+   "category": "sleeve",
+   "color": "navy",
+   "area_frac": 0.028852982954545456
+  }
+ ],
+ "fp_9989": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.07585542292888563
+  }
+ ],
+ "fp_10795": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.02195833715175953
+  },
+  {
+   "category": "shirt, blouse",
+   "color": "grey",
+   "area_frac": 0.03758333715175953
+  }
+ ],
+ "fp_20242": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.06636892914012739
+  }
+ ],
+ "fp_17609": [
+  {
+   "category": "pants",
+   "color": "beige",
+   "area_frac": 0.07203406894329897
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "green",
+   "area_frac": 0.0977943206921944
+  }
+ ],
+ "fp_20618": [
+  {
+   "category": "pocket",
+   "color": "beige",
+   "area_frac": 0.02619535832111437
+  },
+  {
+   "category": "sleeve",
+   "color": "beige",
+   "area_frac": 0.0829806062133431
+  },
+  {
+   "category": "jacket",
+   "color": "white",
+   "area_frac": 0.23594007743768328
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "red",
+   "area_frac": 0.028923146535923754
+  },
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.023192643420087977
+  }
+ ],
+ "fp_19841": [
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.021873854472140762
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.04421737536656892
+  }
+ ],
+ "fp_17413": [
+  {
+   "category": "shirt, blouse",
+   "color": "brown",
+   "area_frac": 0.041107267228739
+  }
+ ],
+ "fp_16148": [
+  {
+   "category": "pants",
+   "color": "green",
+   "area_frac": 0.03746735245601173
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.05033019840542522
+  }
+ ],
+ "fp_16186": [
+  {
+   "category": "pants",
+   "color": "grey",
+   "area_frac": 0.10240696708937198
+  }
+ ],
+ "fp_16431": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.09774687118437118
+  }
+ ],
+ "fp_17039": [
+  {
+   "category": "coat",
+   "color": "grey",
+   "area_frac": 0.05497388196480939
+  }
+ ],
+ "fp_10266": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.0751681062133431
+  },
+  {
+   "category": "pants",
+   "color": "white",
+   "area_frac": 0.04734466642228739
+  }
+ ],
+ "fp_16896": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.05914646719208211
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.02746546233504399
+  },
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.0683407601722874
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.02216739598607038
+  }
+ ],
+ "fp_13395": [
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.09080456149193548
+  },
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.10434040505865103
+  }
+ ],
+ "fp_19051": [
+  {
+   "category": "jacket",
+   "color": "navy",
+   "area_frac": 0.06531799853372434
+  },
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.022552579728739003
+  }
+ ],
+ "fp_18718": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.07304067460317461
+  },
+  {
+   "category": "sleeve",
+   "color": "orange",
+   "area_frac": 0.02256229014041514
+  },
+  {
+   "category": "jacket",
+   "color": "orange",
+   "area_frac": 0.05352373321123321
+  }
+ ],
+ "fp_16331": [
+  {
+   "category": "jacket",
+   "color": "blue",
+   "area_frac": 0.027613984718155196
+  }
+ ],
+ "fp_9699": [
+  {
+   "category": "shirt, blouse",
+   "color": "purple",
+   "area_frac": 0.0709382445931085
+  },
+  {
+   "category": "vest",
+   "color": "blue",
+   "area_frac": 0.050808456286656895
+  },
+  {
+   "category": "pants",
+   "color": "maroon",
+   "area_frac": 0.1756223080095308
+  }
+ ],
+ "fp_8610": [
+  {
+   "category": "pants",
+   "color": "white",
+   "area_frac": 0.15426823680351906
+  },
+  {
+   "category": "sleeve",
+   "color": "navy",
+   "area_frac": 0.031201315065982404
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.14207409274193547
+  }
+ ],
+ "fp_11758": [
+  {
+   "category": "sleeve",
+   "color": "navy",
+   "area_frac": 0.02266140487536657
+  }
+ ],
+ "fp_10984": [
+  {
+   "category": "shirt, blouse",
+   "color": "navy",
+   "area_frac": 0.057731740285923754
+  },
+  {
+   "category": "bag, wallet",
+   "color": "grey",
+   "area_frac": 0.026919904692082112
+  }
+ ],
+ "fp_17090": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "maroon",
+   "area_frac": 0.02065277099609375
+  },
+  {
+   "category": "vest",
+   "color": "blue",
+   "area_frac": 0.05609003702799479
+  },
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.1028149922688802
+  }
+ ],
+ "fp_12823": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.02913793300953079
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.031693892045454544
+  },
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.021445713434750734
+  }
+ ],
+ "fp_10531": [
+  {
+   "category": "shirt, blouse",
+   "color": "purple",
+   "area_frac": 0.09233909011413843
+  },
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.0925030490611193
+  }
+ ],
+ "fp_19554": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.10682875689338235
+  },
+  {
+   "category": "pants",
+   "color": "brown",
+   "area_frac": 0.11821001838235294
+  }
+ ],
+ "fp_19701": [
+  {
+   "category": "shirt, blouse",
+   "color": "brown",
+   "area_frac": 0.025290391312316716
+  },
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.02834751878665689
+  }
+ ],
+ "fp_11902": [
+  {
+   "category": "vest",
+   "color": "pink",
+   "area_frac": 0.07789159869868036
+  },
+  {
+   "category": "shorts",
+   "color": "black",
+   "area_frac": 0.07481299257697947
+  }
+ ],
+ "fp_16672": [
+  {
+   "category": "shorts",
+   "color": "teal",
+   "area_frac": 0.03075599111070381
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "blue",
+   "area_frac": 0.0484558284457478
+  }
+ ],
+ "fp_23338": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.21002604166666666
+  }
+ ],
+ "fp_16892": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.43294652675953077
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.04604019657258065
+  },
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.028721247250733137
+  }
+ ],
+ "fp_13968": [
+  {
+   "category": "jacket",
+   "color": "brown",
+   "area_frac": 0.14643945892062316
+  }
+ ],
+ "fp_16638": [
+  {
+   "category": "pants",
+   "color": "maroon",
+   "area_frac": 0.05900327620967742
+  },
+  {
+   "category": "shirt, blouse",
+   "color": "pink",
+   "area_frac": 0.09591934338343108
+  }
+ ],
+ "fp_16427": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.04100561630673499
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.058626635706442165
+  }
+ ],
+ "fp_11120": [
+  {
+   "category": "pants",
+   "color": "beige",
+   "area_frac": 0.06259436767935578
+  }
+ ],
+ "fp_17419": [
+  {
+   "category": "shirt, blouse",
+   "color": "grey",
+   "area_frac": 0.094913868045388
+  },
+  {
+   "category": "shorts",
+   "color": "white",
+   "area_frac": 0.0349746637079063
+  }
+ ],
+ "fp_9210": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.08997998118575624
+  },
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.0389951014133627
+  }
+ ],
+ "fp_17997": [
+  {
+   "category": "pants",
+   "color": "white",
+   "area_frac": 0.049408048478739
+  }
+ ],
+ "fp_9850": [
+  {
+   "category": "shorts",
+   "color": "black",
+   "area_frac": 0.02956216730910426
+  }
+ ],
+ "fp_19288": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.07506031709558823
+  }
+ ],
+ "fp_20008": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.06527669747437774
+  }
+ ],
+ "fp_19760": [
+  {
+   "category": "jacket",
+   "color": "beige",
+   "area_frac": 0.08909206421095008
+  },
+  {
+   "category": "vest",
+   "color": "beige",
+   "area_frac": 0.023209478160225443
+  },
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.07204546598228663
+  }
+ ],
+ "fp_9591": [
+  {
+   "category": "pants",
+   "color": "orange",
+   "area_frac": 0.07537743208516887
+  },
+  {
+   "category": "bag, wallet",
+   "color": "black",
+   "area_frac": 0.03643969117107195
+  },
+  {
+   "category": "jacket",
+   "color": "olive",
+   "area_frac": 0.11114026936490455
+  }
+ ],
+ "fp_10222": [
+  {
+   "category": "shirt, blouse",
+   "color": "blue",
+   "area_frac": 0.1271661671852123
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.06662787106515373
+  }
+ ],
+ "fp_19157": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.04997845818014706
+  },
+  {
+   "category": "coat",
+   "color": "navy",
+   "area_frac": 0.10593979779411765
+  }
+ ],
+ "fp_13037": [
+  {
+   "category": "shorts",
+   "color": "white",
+   "area_frac": 0.03154740117130307
+  },
+  {
+   "category": "shirt, blouse",
+   "color": "black",
+   "area_frac": 0.07642781158491947
+  }
+ ],
+ "fp_16931": [
+  {
+   "category": "shirt, blouse",
+   "color": "blue",
+   "area_frac": 0.11748046875
+  }
+ ],
+ "fp_13560": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.06697733013074485
+  },
+  {
+   "category": "shirt, blouse",
+   "color": "blue",
+   "area_frac": 0.1184813292393027
+  }
+ ],
+ "fp_16231": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.04204786869517544
+  },
+  {
+   "category": "coat",
+   "color": "brown",
+   "area_frac": 0.06579804002192982
+  }
+ ],
+ "fp_11469": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "navy",
+   "area_frac": 0.10636082982038123
+  },
+  {
+   "category": "pants",
+   "color": "grey",
+   "area_frac": 0.07536570976906158
+  }
+ ],
+ "fp_19326": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.08284736621248025
+  },
+  {
+   "category": "vest",
+   "color": "navy",
+   "area_frac": 0.0625123420221169
+  }
+ ],
+ "fp_19944": [
+  {
+   "category": "pants",
+   "color": "white",
+   "area_frac": 0.054396822305718476
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.04391381048387097
+  }
+ ],
+ "fp_9141": [
+  {
+   "category": "shorts",
+   "color": "white",
+   "area_frac": 0.04818376557917889
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "navy",
+   "area_frac": 0.06509891633064516
+  }
+ ],
+ "fp_6410": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.054700387188416424
+  },
+  {
+   "category": "jacket",
+   "color": "brown",
+   "area_frac": 0.08815123258797654
+  }
+ ],
+ "fp_10912": [
+  {
+   "category": "sleeve",
+   "color": "navy",
+   "area_frac": 0.023822119784040995
+  },
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.06021229868228404
+  },
+  {
+   "category": "jacket",
+   "color": "navy",
+   "area_frac": 0.10758916315885798
+  }
+ ],
+ "fp_12423": [
+  {
+   "category": "sweater",
+   "color": "teal",
+   "area_frac": 0.09895595031112737
+  },
+  {
+   "category": "sleeve",
+   "color": "teal",
+   "area_frac": 0.021684548865300145
+  }
+ ],
+ "fp_15229": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.050493857521961935
+  },
+  {
+   "category": "coat",
+   "color": "grey",
+   "area_frac": 0.1512013291544656
+  }
+ ],
+ "fp_12755": [
+  {
+   "category": "pants",
+   "color": "brown",
+   "area_frac": 0.0611053198313783
+  }
+ ],
+ "fp_9573": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.09461773735337244
+  },
+  {
+   "category": "pants",
+   "color": "grey",
+   "area_frac": 0.04306468795821115
+  }
+ ],
+ "fp_9266": [
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.0456181940885798
+  },
+  {
+   "category": "pants",
+   "color": "brown",
+   "area_frac": 0.07761455664348463
+  },
+  {
+   "category": "jacket",
+   "color": "brown",
+   "area_frac": 0.051815005032942896
+  }
+ ],
+ "fp_11614": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.056295534732404694
+  },
+  {
+   "category": "pants",
+   "color": "green",
+   "area_frac": 0.061108183651026396
+  }
+ ],
+ "fp_7487": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.05519010034824047
+  },
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.028114117485337244
+  }
+ ],
+ "fp_11340": [
+  {
+   "category": "pants",
+   "color": "brown",
+   "area_frac": 0.055807043832357246
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.027237943814055636
+  },
+  {
+   "category": "jacket",
+   "color": "brown",
+   "area_frac": 0.07585874588213763
+  }
+ ],
+ "fp_18791": [
+  {
+   "category": "jacket",
+   "color": "maroon",
+   "area_frac": 0.087111376738653
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "beige",
+   "area_frac": 0.03681483345534407
+  },
+  {
+   "category": "pants",
+   "color": "beige",
+   "area_frac": 0.04529791590409956
+  }
+ ],
+ "fp_9753": [
+  {
+   "category": "jumpsuit",
+   "color": "black",
+   "area_frac": 0.08832814787701318
+  },
+  {
+   "category": "coat",
+   "color": "navy",
+   "area_frac": 0.09377430682650073
+  }
+ ],
+ "fp_11419": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.07134768484626647
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "blue",
+   "area_frac": 0.08734443631039532
+  }
+ ],
+ "fp_19762": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.12804280837609971
+  },
+  {
+   "category": "pants",
+   "color": "brown",
+   "area_frac": 0.08303788260630499
+  }
+ ],
+ "fp_20066": [
+  {
+   "category": "pants",
+   "color": "beige",
+   "area_frac": 0.060272265007898895
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "brown",
+   "area_frac": 0.04435568473538705
+  },
+  {
+   "category": "coat",
+   "color": "grey",
+   "area_frac": 0.08844910150078988
+  }
+ ],
+ "fp_18987": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.10793098341232228
+  },
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.056287334616903634
+  }
+ ],
+ "fp_10852": [
+  {
+   "category": "jacket",
+   "color": "brown",
+   "area_frac": 0.0423005001835536
+  },
+  {
+   "category": "sweater",
+   "color": "grey",
+   "area_frac": 0.024623428322320118
+  },
+  {
+   "category": "pants",
+   "color": "white",
+   "area_frac": 0.04642328606828194
+  }
+ ],
+ "fp_12208": [
+  {
+   "category": "pants",
+   "color": "beige",
+   "area_frac": 0.08032690120648735
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.09608633306962025
+  },
+  {
+   "category": "scarf",
+   "color": "white",
+   "area_frac": 0.03608182110363924
+  }
+ ],
+ "fp_15069": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.08805905112737342
+  },
+  {
+   "category": "vest",
+   "color": "red",
+   "area_frac": 0.07527875296677215
+  }
+ ],
+ "fp_18500": [
+  {
+   "category": "coat",
+   "color": "blue",
+   "area_frac": 0.058643793466325034
+  },
+  {
+   "category": "tights, stockings",
+   "color": "white",
+   "area_frac": 0.021940485450219618
+  }
+ ],
+ "fp_18704": [
+  {
+   "category": "scarf",
+   "color": "pink",
+   "area_frac": 0.0287951702104811
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.020516202212199314
+  },
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.13682278243127147
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "orange",
+   "area_frac": 0.0596374301975945
+  }
+ ],
+ "fp_12809": [
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.17685518236803519
+  },
+  {
+   "category": "sleeve",
+   "color": "navy",
+   "area_frac": 0.026866924028592375
+  }
+ ],
+ "fp_9517": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.13419572489002932
+  },
+  {
+   "category": "hat",
+   "color": "black",
+   "area_frac": 0.025197317173753665
+  }
+ ],
+ "fp_11376": [
+  {
+   "category": "jacket",
+   "color": "grey",
+   "area_frac": 0.15442717879398826
+  },
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.0301574528042522
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.03254158266129032
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.11796216321480939
+  }
+ ],
+ "fp_17313": [
+  {
+   "category": "sweater",
+   "color": "white",
+   "area_frac": 0.3574848175048828
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.051853179931640625
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.061679840087890625
+  }
+ ],
+ "fp_20107": [
+  {
+   "category": "jacket",
+   "color": "red",
+   "area_frac": 0.05719477410190616
+  }
+ ],
+ "fp_11349": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.16811910053152493
+  }
+ ],
+ "fp_20495": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.02651181039222874
+  }
+ ],
+ "fp_9672": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.28059039199561403
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.033304493329678365
+  }
+ ],
+ "fp_18001": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.046983825146627564
+  }
+ ],
+ "fp_18669": [
+  {
+   "category": "jacket",
+   "color": "blue",
+   "area_frac": 0.3241356992302053
+  },
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.06809017595307917
+  },
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.04492473881964809
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "beige",
+   "area_frac": 0.03942047745601173
+  }
+ ],
+ "fp_17290": [
+  {
+   "category": "sleeve",
+   "color": "navy",
+   "area_frac": 0.06978698909457479
+  },
+  {
+   "category": "sleeve",
+   "color": "navy",
+   "area_frac": 0.057567070656158355
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "navy",
+   "area_frac": 0.44709093200146627
+  }
+ ],
+ "fp_12873": [
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.07485103607177734
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.038745880126953125
+  }
+ ],
+ "fp_20328": [
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.022824642595307917
+  },
+  {
+   "category": "vest",
+   "color": "maroon",
+   "area_frac": 0.04609747296554252
+  }
+ ],
+ "fp_18890": [
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.02797707950367647
+  },
+  {
+   "category": "tights, stockings",
+   "color": "black",
+   "area_frac": 0.020569565716911764
+  },
+  {
+   "category": "bag, wallet",
+   "color": "black",
+   "area_frac": 0.05863396139705882
+  }
+ ],
+ "fp_10658": [
+  {
+   "category": "dress",
+   "color": "pink",
+   "area_frac": 0.05086000504032258
+  }
+ ],
+ "fp_18946": [
+  {
+   "category": "shirt, blouse",
+   "color": "blue",
+   "area_frac": 0.04162289915966386
+  }
+ ],
+ "fp_9236": [
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.021758674172794118
+  }
+ ],
+ "fp_11254": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.028111979166666665
+  },
+  {
+   "category": "dress",
+   "color": "navy",
+   "area_frac": 0.08136140046296296
+  }
+ ],
+ "fp_12251": [
+  {
+   "category": "shirt, blouse",
+   "color": "blue",
+   "area_frac": 0.07671042049632353
+  },
+  {
+   "category": "shorts",
+   "color": "white",
+   "area_frac": 0.04358340992647059
+  }
+ ],
+ "fp_19033": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "blue",
+   "area_frac": 0.03391946147510981
+  }
+ ],
+ "fp_9709": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.04446004529648609
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.05131028092972181
+  }
+ ],
+ "fp_18319": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "pink",
+   "area_frac": 0.04027641151171303
+  },
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.02571519262445095
+  }
+ ],
+ "fp_17880": [
+  {
+   "category": "skirt",
+   "color": "maroon",
+   "area_frac": 0.039690188049048315
+  }
+ ],
+ "fp_9174": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.04753414394216691
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.024675718338213762
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.058978369784040995
+  }
+ ],
+ "fp_12534": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.06812528722426471
+  }
+ ],
+ "fp_13201": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.05760226779513889
+  }
+ ],
+ "fp_16283": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.06178911994485294
+  },
+  {
+   "category": "bag, wallet",
+   "color": "red",
+   "area_frac": 0.027547679227941175
+  }
+ ],
+ "fp_15843": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "blue",
+   "area_frac": 0.07115119485294118
+  }
+ ],
+ "fp_9394": [
+  {
+   "category": "shirt, blouse",
+   "color": "blue",
+   "area_frac": 0.03022173713235294
+  }
+ ],
+ "fp_11171": [
+  {
+   "category": "shorts",
+   "color": "white",
+   "area_frac": 0.03390516334187409
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.03961440794289898
+  }
+ ],
+ "fp_16728": [
+  {
+   "category": "dress",
+   "color": "grey",
+   "area_frac": 0.09348689307851239
+  }
+ ],
+ "fp_16219": [
+  {
+   "category": "shirt, blouse",
+   "color": "white",
+   "area_frac": 0.04111328125
+  },
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.022772575827205883
+  }
+ ],
+ "fp_15758": [
+  {
+   "category": "shirt, blouse",
+   "color": "white",
+   "area_frac": 0.04287724194729136
+  },
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.025056048682284043
+  }
+ ],
+ "fp_16668": [
+  {
+   "category": "hat",
+   "color": "beige",
+   "area_frac": 0.027688419117647058
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "brown",
+   "area_frac": 0.1806640625
+  },
+  {
+   "category": "sleeve",
+   "color": "brown",
+   "area_frac": 0.026348517922794117
+  },
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.03958093979779412
+  }
+ ],
+ "fp_17759": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.04734604779411765
+  }
+ ],
+ "fp_16537": [
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.04026166130514706
+  },
+  {
+   "category": "cardigan",
+   "color": "beige",
+   "area_frac": 0.06387436810661765
+  },
+  {
+   "category": "sleeve",
+   "color": "beige",
+   "area_frac": 0.032723460477941176
+  }
+ ],
+ "fp_12795": [
+  {
+   "category": "dress",
+   "color": "pink",
+   "area_frac": 0.1904354067532943
+  }
+ ],
+ "fp_9274": [
+  {
+   "category": "dress",
+   "color": "navy",
+   "area_frac": 0.027055089613970587
+  }
+ ],
+ "fp_17381": [
+  {
+   "category": "shorts",
+   "color": "navy",
+   "area_frac": 0.04244456571691176
+  }
+ ],
+ "fp_10208": [
+  {
+   "category": "skirt",
+   "color": "black",
+   "area_frac": 0.05736050209980237
+  }
+ ],
+ "fp_19806": [
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.08259459644948755
+  },
+  {
+   "category": "shorts",
+   "color": "navy",
+   "area_frac": 0.027941411969253295
+  }
+ ],
+ "fp_10572": [
+  {
+   "category": "jacket",
+   "color": "grey",
+   "area_frac": 0.04881811630673499
+  }
+ ],
+ "fp_11903": [
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.043424000459558826
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.06910041360294118
+  }
+ ],
+ "fp_20503": [
+  {
+   "category": "sweater",
+   "color": "beige",
+   "area_frac": 0.0328369140625
+  }
+ ],
+ "fp_12942": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.02429824762079063
+  }
+ ],
+ "fp_18831": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.08731186810661765
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "navy",
+   "area_frac": 0.031771312040441174
+  }
+ ],
+ "fp_11967": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.04142884105051244
+  }
+ ],
+ "fp_13106": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.11158943503430532
+  }
+ ],
+ "fp_16105": [
+  {
+   "category": "skirt",
+   "color": "maroon",
+   "area_frac": 0.03410819683382137
+  }
+ ],
+ "fp_18405": [
+  {
+   "category": "dress",
+   "color": "blue",
+   "area_frac": 0.17369561209439527
+  }
+ ],
+ "fp_17402": [
+  {
+   "category": "tights, stockings",
+   "color": "navy",
+   "area_frac": 0.02135140236090776
+  },
+  {
+   "category": "dress",
+   "color": "beige",
+   "area_frac": 0.06388119967057102
+  },
+  {
+   "category": "coat",
+   "color": "black",
+   "area_frac": 0.077927685761347
+  }
+ ],
+ "fp_14432": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.2638394084494135
+  },
+  {
+   "category": "sleeve",
+   "color": "beige",
+   "area_frac": 0.04767543759164223
+  }
+ ],
+ "fp_13469": [
+  {
+   "category": "skirt",
+   "color": "navy",
+   "area_frac": 0.03411381964809384
+  }
+ ],
+ "fp_15687": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.05232771260997068
+  },
+  {
+   "category": "bag, wallet",
+   "color": "black",
+   "area_frac": 0.05104042567815249
+  },
+  {
+   "category": "skirt",
+   "color": "white",
+   "area_frac": 0.03577769886363636
+  }
+ ],
+ "fp_13283": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.12419383476906158
+  }
+ ],
+ "fp_19375": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "navy",
+   "area_frac": 0.03667693823313783
+  }
+ ],
+ "fp_12273": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.027164761271994135
+  }
+ ],
+ "fp_19063": [
+  {
+   "category": "dress",
+   "color": "olive",
+   "area_frac": 0.12502004673753667
+  }
+ ],
+ "fp_12524": [
+  {
+   "category": "pants",
+   "color": "grey",
+   "area_frac": 0.09307986620234604
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "blue",
+   "area_frac": 0.06388752061950147
+  }
+ ],
+ "fp_16489": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "beige",
+   "area_frac": 0.11391558605205279
+  }
+ ],
+ "fp_10202": [
+  {
+   "category": "coat",
+   "color": "white",
+   "area_frac": 0.2616514502382698
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.041459517045454544
+  },
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.041814630681818184
+  }
+ ],
+ "fp_18821": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.06391759072580645
+  }
+ ],
+ "fp_9112": [
+  {
+   "category": "jumpsuit",
+   "color": "black",
+   "area_frac": 0.3037266885080645
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.040364106030058654
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.02897183146994135
+  }
+ ],
+ "fp_12344": [
+  {
+   "category": "shorts",
+   "color": "navy",
+   "area_frac": 0.08358344024926687
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "red",
+   "area_frac": 0.02129393099340176
+  },
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.22496878436583578
+  },
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.04045002061950147
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.0484586922653959
+  }
+ ],
+ "fp_16607": [
+  {
+   "category": "shorts",
+   "color": "navy",
+   "area_frac": 0.025671279325513198
+  },
+  {
+   "category": "jacket",
+   "color": "blue",
+   "area_frac": 0.039566532258064516
+  }
+ ],
+ "fp_13557": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.04935741424560547
+  },
+  {
+   "category": "shirt, blouse",
+   "color": "blue",
+   "area_frac": 0.03361320495605469
+  }
+ ],
+ "fp_12921": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.09617900848388672
+  },
+  {
+   "category": "lapel",
+   "color": "grey",
+   "area_frac": 0.02394580841064453
+  },
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.07657241821289062
+  },
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.0223388671875
+  },
+  {
+   "category": "jacket",
+   "color": "grey",
+   "area_frac": 0.20752620697021484
+  }
+ ],
+ "fp_11807": [
+  {
+   "category": "sweater",
+   "color": "beige",
+   "area_frac": 0.06453323364257812
+  },
+  {
+   "category": "pants",
+   "color": "brown",
+   "area_frac": 0.037387847900390625
+  }
+ ],
+ "fp_19394": [
+  {
+   "category": "skirt",
+   "color": "black",
+   "area_frac": 0.03597354479613734
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.024659949481402002
+  },
+  {
+   "category": "jacket",
+   "color": "navy",
+   "area_frac": 0.041834316881258944
+  }
+ ],
+ "fp_18895": [
+  {
+   "category": "coat",
+   "color": "navy",
+   "area_frac": 0.0460602433101173
+  }
+ ],
+ "fp_12448": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.022768247377622376
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.05674818345716783
+  }
+ ],
+ "fp_13365": [
+  {
+   "category": "coat",
+   "color": "grey",
+   "area_frac": 0.04435340679985337
+  }
+ ],
+ "fp_17258": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.02190228630514706
+  }
+ ],
+ "fp_9834": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.177351239859882
+  },
+  {
+   "category": "umbrella",
+   "color": "red",
+   "area_frac": 0.34529694413716816
+  }
+ ],
+ "fp_10764": [
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.06298441214342314
+  },
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.06391299772187005
+  },
+  {
+   "category": "shirt, blouse",
+   "color": "pink",
+   "area_frac": 0.039613460776545165
+  },
+  {
+   "category": "jacket",
+   "color": "blue",
+   "area_frac": 0.3462169423534073
+  }
+ ],
+ "fp_17240": [
+  {
+   "category": "jacket",
+   "color": "grey",
+   "area_frac": 0.06419251741202346
+  },
+  {
+   "category": "lapel",
+   "color": "white",
+   "area_frac": 0.024464179343841642
+  }
+ ],
+ "fp_10667": [
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.06774702823179791
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.0539880897102526
+  },
+  {
+   "category": "hat",
+   "color": "black",
+   "area_frac": 0.03608202544576523
+  }
+ ],
+ "fp_20315": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.0606271796989721
+  },
+  {
+   "category": "jacket",
+   "color": "blue",
+   "area_frac": 0.08141892667033773
+  },
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.024632032397209985
+  }
+ ],
+ "fp_16004": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.0652371696144674
+  },
+  {
+   "category": "shoe",
+   "color": "brown",
+   "area_frac": 0.03822877335055644
+  }
+ ],
+ "fp_12084": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.022220376649560118
+  },
+  {
+   "category": "jacket",
+   "color": "pink",
+   "area_frac": 0.03519061583577713
+  }
+ ],
+ "fp_16541": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.04363601997800586
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.02233492943548387
+  },
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.07394525522360704
+  }
+ ],
+ "fp_13507": [
+  {
+   "category": "jumpsuit",
+   "color": "blue",
+   "area_frac": 0.035958119501466275
+  }
+ ],
+ "fp_16673": [
+  {
+   "category": "coat",
+   "color": "white",
+   "area_frac": 0.04541015625
+  }
+ ],
+ "fp_15255": [
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.022313450788123166
+  },
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.03868590771627566
+  },
+  {
+   "category": "bag, wallet",
+   "color": "black",
+   "area_frac": 0.022871895619501467
+  },
+  {
+   "category": "coat",
+   "color": "grey",
+   "area_frac": 0.10989907899560117
+  }
+ ],
+ "fp_9791": [
+  {
+   "category": "tights, stockings",
+   "color": "brown",
+   "area_frac": 0.024668942448680353
+  },
+  {
+   "category": "tights, stockings",
+   "color": "black",
+   "area_frac": 0.03969540414222874
+  },
+  {
+   "category": "coat",
+   "color": "brown",
+   "area_frac": 0.20929366752199413
+  },
+  {
+   "category": "lapel",
+   "color": "brown",
+   "area_frac": 0.03402933696847507
+  },
+  {
+   "category": "sleeve",
+   "color": "brown",
+   "area_frac": 0.033568262005131966
+  }
+ ],
+ "fp_9836": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.044195934734513276
+  }
+ ],
+ "fp_17769": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.02595380484882006
+  },
+  {
+   "category": "shorts",
+   "color": "black",
+   "area_frac": 0.0215016592920354
+  },
+  {
+   "category": "tights, stockings",
+   "color": "brown",
+   "area_frac": 0.04642704876474926
+  }
+ ],
+ "fp_16006": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.059259588068181816
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "blue",
+   "area_frac": 0.047092650293255135
+  }
+ ],
+ "fp_16629": [
+  {
+   "category": "dress",
+   "color": "black",
+   "area_frac": 0.22049584891381765
+  }
+ ],
+ "fp_15958": [
+  {
+   "category": "dress",
+   "color": "blue",
+   "area_frac": 0.20182578469162996
+  },
+  {
+   "category": "jacket",
+   "color": "navy",
+   "area_frac": 0.05526540703010279
+  }
+ ],
+ "fp_18975": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.07828343934365782
+  },
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.02969441371681416
+  }
+ ],
+ "fp_16820": [
+  {
+   "category": "dress",
+   "color": "pink",
+   "area_frac": 0.2071629857038123
+  },
+  {
+   "category": "bead",
+   "color": "pink",
+   "area_frac": 0.05252531616568915
+  }
+ ],
+ "fp_12101": [
+  {
+   "category": "shorts",
+   "color": "white",
+   "area_frac": 0.025183213495575223
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "green",
+   "area_frac": 0.054134402654867256
+  }
+ ],
+ "fp_20311": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.13843997741519173
+  }
+ ],
+ "fp_15384": [
+  {
+   "category": "skirt",
+   "color": "blue",
+   "area_frac": 0.033213177849264704
+  }
+ ],
+ "fp_11064": [
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.056977668694690266
+  }
+ ],
+ "fp_16774": [
+  {
+   "category": "sweater",
+   "color": "white",
+   "area_frac": 0.02172277113970588
+  }
+ ],
+ "fp_12072": [
+  {
+   "category": "skirt",
+   "color": "black",
+   "area_frac": 0.039738913143382355
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.022571518841911765
+  }
+ ],
+ "fp_15998": [
+  {
+   "category": "shoe",
+   "color": "brown",
+   "area_frac": 0.029444361711876834
+  },
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.19131890350073313
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.0660554320931085
+  }
+ ],
+ "fp_15593": [
+  {
+   "category": "coat",
+   "color": "black",
+   "area_frac": 0.08258056640625
+  },
+  {
+   "category": "dress",
+   "color": "black",
+   "area_frac": 0.0341442019440407
+  }
+ ],
+ "fp_19876": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "blue",
+   "area_frac": 0.029122591721976402
+  }
+ ],
+ "fp_15528": [
+  {
+   "category": "jacket",
+   "color": "beige",
+   "area_frac": 0.08052808184956395
+  },
+  {
+   "category": "sleeve",
+   "color": "beige",
+   "area_frac": 0.03360624091569767
+  }
+ ],
+ "fp_8671": [
+  {
+   "category": "tights, stockings",
+   "color": "black",
+   "area_frac": 0.023307386987554905
+  },
+  {
+   "category": "tights, stockings",
+   "color": "black",
+   "area_frac": 0.02166310166544656
+  },
+  {
+   "category": "skirt",
+   "color": "black",
+   "area_frac": 0.02639006451317716
+  }
+ ],
+ "fp_9575": [
+  {
+   "category": "coat",
+   "color": "navy",
+   "area_frac": 0.042382526537335284
+  },
+  {
+   "category": "bag, wallet",
+   "color": "maroon",
+   "area_frac": 0.03158314650439239
+  }
+ ],
+ "fp_16953": [
+  {
+   "category": "bag, wallet",
+   "color": "navy",
+   "area_frac": 0.09551724926793558
+  },
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.1190891517203514
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.06962047035139092
+  },
+  {
+   "category": "scarf",
+   "color": "beige",
+   "area_frac": 0.07290189192898976
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.030116158034407026
+  }
+ ],
+ "fp_17396": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.10250756048387097
+  },
+  {
+   "category": "headband, head covering, hair accessory",
+   "color": "white",
+   "area_frac": 0.08410179160557185
+  }
+ ],
+ "fp_9481": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.07309205710102488
+  },
+  {
+   "category": "jacket",
+   "color": "navy",
+   "area_frac": 0.06677943127745242
+  }
+ ],
+ "fp_17183": [
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.055229399249633965
+  }
+ ],
+ "fp_18557": [
+  {
+   "category": "dress",
+   "color": "black",
+   "area_frac": 0.12105365652492668
+  },
+  {
+   "category": "rivet",
+   "color": "black",
+   "area_frac": 0.023514823130498533
+  }
+ ],
+ "fp_17416": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "yellow",
+   "area_frac": 0.07636384882478632
+  },
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.09297971993284493
+  }
+ ],
+ "fp_16321": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "orange",
+   "area_frac": 0.053961753845214844
+  }
+ ],
+ "fp_10954": [
+  {
+   "category": "dress",
+   "color": "beige",
+   "area_frac": 0.13400098515395895
+  },
+  {
+   "category": "sleeve",
+   "color": "brown",
+   "area_frac": 0.024651759530791788
+  },
+  {
+   "category": "vest",
+   "color": "brown",
+   "area_frac": 0.11311371655058651
+  },
+  {
+   "category": "scarf",
+   "color": "pink",
+   "area_frac": 0.11573840725806452
+  }
+ ],
+ "fp_18250": [
+  {
+   "category": "shirt, blouse",
+   "color": "white",
+   "area_frac": 0.04924194693914956
+  },
+  {
+   "category": "sleeve",
+   "color": "orange",
+   "area_frac": 0.0670992943548387
+  },
+  {
+   "category": "skirt",
+   "color": "beige",
+   "area_frac": 0.15261724477639296
+  },
+  {
+   "category": "jacket",
+   "color": "brown",
+   "area_frac": 0.15097484420821114
+  }
+ ],
+ "fp_20067": [
+  {
+   "category": "skirt",
+   "color": "red",
+   "area_frac": 0.025222103152654867
+  }
+ ],
+ "fp_15770": [
+  {
+   "category": "dress",
+   "color": "beige",
+   "area_frac": 0.0995635538856305
+  }
+ ],
+ "fp_11856": [
+  {
+   "category": "shorts",
+   "color": "black",
+   "area_frac": 0.02387645269033675
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.04102849331991215
+  }
+ ],
+ "fp_13483": [
+  {
+   "category": "sweater",
+   "color": "white",
+   "area_frac": 0.06013305306085044
+  },
+  {
+   "category": "pants",
+   "color": "white",
+   "area_frac": 0.1285124747983871
+  },
+  {
+   "category": "coat",
+   "color": "beige",
+   "area_frac": 0.07134777080278593
+  }
+ ],
+ "fp_16212": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "blue",
+   "area_frac": 0.029674530029296875
+  },
+  {
+   "category": "skirt",
+   "color": "blue",
+   "area_frac": 0.0834058125813802
+  }
+ ],
+ "fp_18736": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.07471419079912023
+  },
+  {
+   "category": "pants",
+   "color": "white",
+   "area_frac": 0.1054472713526393
+  },
+  {
+   "category": "bag, wallet",
+   "color": "brown",
+   "area_frac": 0.02930546645894428
+  },
+  {
+   "category": "coat",
+   "color": "beige",
+   "area_frac": 0.21281902950879766
+  },
+  {
+   "category": "sleeve",
+   "color": "brown",
+   "area_frac": 0.02601350577346041
+  },
+  {
+   "category": "sleeve",
+   "color": "beige",
+   "area_frac": 0.028390476081378298
+  },
+  {
+   "category": "lapel",
+   "color": "beige",
+   "area_frac": 0.05247663123167155
+  }
+ ],
+ "fp_7780": [
+  {
+   "category": "shorts",
+   "color": "black",
+   "area_frac": 0.08550426656295754
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.05710960377013177
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.02876069500366032
+  },
+  {
+   "category": "shirt, blouse",
+   "color": "white",
+   "area_frac": 0.21798933931185943
+  }
+ ],
+ "fp_15781": [
+  {
+   "category": "skirt",
+   "color": "red",
+   "area_frac": 0.11558364628040058
+  }
+ ],
+ "fp_11996": [
+  {
+   "category": "skirt",
+   "color": "blue",
+   "area_frac": 0.10690689086914062
+  }
+ ],
+ "fp_19824": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.02928541598761408
+  },
+  {
+   "category": "skirt",
+   "color": "teal",
+   "area_frac": 0.09261937744458931
+  }
+ ],
+ "fp_19856": [
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.0792605044904692
+  }
+ ],
+ "fp_9223": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.061150550842285156
+  },
+  {
+   "category": "cardigan",
+   "color": "maroon",
+   "area_frac": 0.09717559814453125
+  },
+  {
+   "category": "sleeve",
+   "color": "pink",
+   "area_frac": 0.02953338623046875
+  }
+ ],
+ "fp_12225": [
+  {
+   "category": "coat",
+   "color": "navy",
+   "area_frac": 0.05981767020497804
+  },
+  {
+   "category": "shorts",
+   "color": "grey",
+   "area_frac": 0.03259831396412884
+  }
+ ],
+ "fp_19448": [
+  {
+   "category": "jumpsuit",
+   "color": "maroon",
+   "area_frac": 0.029941720808931187
+  }
+ ],
+ "fp_11387": [
+  {
+   "category": "dress",
+   "color": "beige",
+   "area_frac": 0.10368844364466293
+  }
+ ],
+ "fp_20470": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.025706613744509516
+  },
+  {
+   "category": "bag, wallet",
+   "color": "maroon",
+   "area_frac": 0.02440834324670571
+  }
+ ],
+ "fp_17969": [
+  {
+   "category": "dress",
+   "color": "red",
+   "area_frac": 0.1951723235645933
+  }
+ ],
+ "fp_17253": [
+  {
+   "category": "dress",
+   "color": "navy",
+   "area_frac": 0.042056529099560765
+  }
+ ],
+ "fp_17721": [
+  {
+   "category": "dress",
+   "color": "black",
+   "area_frac": 0.18723180970149253
+  },
+  {
+   "category": "ruffle",
+   "color": "navy",
+   "area_frac": 0.09135280628109453
+  }
+ ],
+ "fp_11437": [
+  {
+   "category": "lapel",
+   "color": "navy",
+   "area_frac": 0.027908526262811127
+  },
+  {
+   "category": "sweater",
+   "color": "white",
+   "area_frac": 0.04330475613103953
+  },
+  {
+   "category": "coat",
+   "color": "navy",
+   "area_frac": 0.09608202553074671
+  }
+ ],
+ "fp_19794": [
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.04033788045247396
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.04342524210611979
+  }
+ ],
+ "fp_11720": [
+  {
+   "category": "sleeve",
+   "color": "purple",
+   "area_frac": 0.025454872532894735
+  },
+  {
+   "category": "tights, stockings",
+   "color": "blue",
+   "area_frac": 0.025710027020676693
+  }
+ ],
+ "fp_12726": [
+  {
+   "category": "tights, stockings",
+   "color": "black",
+   "area_frac": 0.023317125108506944
+  },
+  {
+   "category": "tights, stockings",
+   "color": "pink",
+   "area_frac": 0.030129326714409724
+  },
+  {
+   "category": "dress",
+   "color": "purple",
+   "area_frac": 0.10558912489149305
+  }
+ ],
+ "fp_17686": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.07478841145833333
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.1299862331814236
+  }
+ ],
+ "fp_13083": [
+  {
+   "category": "dress",
+   "color": "red",
+   "area_frac": 0.21550908282520326
+  }
+ ],
+ "fp_14102": [
+  {
+   "category": "dress",
+   "color": "teal",
+   "area_frac": 0.13006105013420247
+  }
+ ],
+ "fp_17408": [
+  {
+   "category": "dress",
+   "color": "purple",
+   "area_frac": 0.152160465542522
+  }
+ ],
+ "fp_15237": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.023145390395894427
+  },
+  {
+   "category": "skirt",
+   "color": "blue",
+   "area_frac": 0.06094780975073314
+  }
+ ],
+ "fp_9082": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "red",
+   "area_frac": 0.08048650568181819
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.09703125
+  }
+ ],
+ "fp_9290": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.11318506326949385
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.12825565364227087
+  },
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.0311578210499316
+  },
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.023810223580711356
+  }
+ ],
+ "fp_9540": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "green",
+   "area_frac": 0.021264183748169838
+  },
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.05357939467423133
+  }
+ ],
+ "fp_16110": [
+  {
+   "category": "jumpsuit",
+   "color": "pink",
+   "area_frac": 0.05511787381039532
+  }
+ ],
+ "fp_14700": [
+  {
+   "category": "shirt, blouse",
+   "color": "white",
+   "area_frac": 0.022994257869692534
+  },
+  {
+   "category": "skirt",
+   "color": "beige",
+   "area_frac": 0.023563323572474378
+  }
+ ],
+ "fp_18022": [
+  {
+   "category": "shorts",
+   "color": "navy",
+   "area_frac": 0.020078125
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.02839673913043478
+  }
+ ],
+ "fp_19099": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.02235799094070278
+  },
+  {
+   "category": "coat",
+   "color": "black",
+   "area_frac": 0.07698972822108345
+  }
+ ],
+ "fp_9031": [
+  {
+   "category": "dress",
+   "color": "yellow",
+   "area_frac": 0.02112958497873633
+  }
+ ],
+ "fp_19218": [
+  {
+   "category": "dress",
+   "color": "pink",
+   "area_frac": 0.03962468669146184
+  }
+ ],
+ "fp_9227": [
+  {
+   "category": "dress",
+   "color": "navy",
+   "area_frac": 0.02214208912884334
+  }
+ ],
+ "fp_11451": [
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.0582214534457478
+  },
+  {
+   "category": "skirt",
+   "color": "white",
+   "area_frac": 0.11715742989369501
+  }
+ ],
+ "fp_12183": [
+  {
+   "category": "dress",
+   "color": "green",
+   "area_frac": 0.08493802694281524
+  }
+ ],
+ "fp_9154": [
+  {
+   "category": "dress",
+   "color": "blue",
+   "area_frac": 0.09270900155791789
+  }
+ ],
+ "fp_10898": [
+  {
+   "category": "jacket",
+   "color": "olive",
+   "area_frac": 0.03790627318249258
+  }
+ ],
+ "fp_18936": [
+  {
+   "category": "lapel",
+   "color": "black",
+   "area_frac": 0.02811722206858407
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.1415410674778761
+  },
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.2792450221238938
+  }
+ ],
+ "fp_17718": [
+  {
+   "category": "shorts",
+   "color": "navy",
+   "area_frac": 0.032113108915441176
+  },
+  {
+   "category": "bag, wallet",
+   "color": "purple",
+   "area_frac": 0.05751665900735294
+  }
+ ],
+ "fp_20458": [
+  {
+   "category": "pants",
+   "color": "red",
+   "area_frac": 0.048726399739583336
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.03133519490559896
+  }
+ ],
+ "fp_10518": [
+  {
+   "category": "skirt",
+   "color": "navy",
+   "area_frac": 0.09241689195381232
+  }
+ ],
+ "fp_15851": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.05065094620601173
+  }
+ ],
+ "fp_10384": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.05400018328445748
+  }
+ ],
+ "fp_13318": [
+  {
+   "category": "sleeve",
+   "color": "maroon",
+   "area_frac": 0.06881901805351906
+  },
+  {
+   "category": "dress",
+   "color": "maroon",
+   "area_frac": 0.3187889479472141
+  }
+ ],
+ "fp_12486": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.11631689882697947
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "navy",
+   "area_frac": 0.025705645161290324
+  }
+ ],
+ "fp_19391": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.021786708047945205
+  },
+  {
+   "category": "vest",
+   "color": "orange",
+   "area_frac": 0.06036226455479452
+  },
+  {
+   "category": "pants",
+   "color": "maroon",
+   "area_frac": 0.05594097816780822
+  }
+ ],
+ "fp_11125": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.026328525934750734
+  },
+  {
+   "category": "coat",
+   "color": "red",
+   "area_frac": 0.1242282006048387
+  },
+  {
+   "category": "sleeve",
+   "color": "red",
+   "area_frac": 0.02490663947947214
+  }
+ ],
+ "fp_16521": [
+  {
+   "category": "dress",
+   "color": "blue",
+   "area_frac": 0.15652738378477307
+  }
+ ],
+ "fp_23342": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "navy",
+   "area_frac": 0.028682055270863836
+  },
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.07428738103953147
+  }
+ ],
+ "fp_16683": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.03553086109077599
+  }
+ ],
+ "fp_9353": [
+  {
+   "category": "dress",
+   "color": "teal",
+   "area_frac": 0.05371493434515689
+  }
+ ],
+ "fp_17910": [
+  {
+   "category": "dress",
+   "color": "pink",
+   "area_frac": 0.027992885248901905
+  }
+ ],
+ "fp_20170": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.07375518339603283
+  },
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.023855645092339263
+  },
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.020383571306429548
+  },
+  {
+   "category": "jacket",
+   "color": "blue",
+   "area_frac": 0.09878243630300958
+  }
+ ],
+ "fp_18529": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "yellow",
+   "area_frac": 0.10847576063049853
+  },
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.10689779600439883
+  }
+ ],
+ "fp_20465": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.06943316480600292
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.027794141196925328
+  },
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.02151869051976574
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.025925375183016106
+  }
+ ],
+ "fp_19871": [
+  {
+   "category": "dress",
+   "color": "black",
+   "area_frac": 0.19030367943548387
+  }
+ ],
+ "fp_11588": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.08006516178097345
+  }
+ ],
+ "fp_16010": [
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.02552774916056166
+  },
+  {
+   "category": "skirt",
+   "color": "black",
+   "area_frac": 0.042035113324175824
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.055073832417582416
+  }
+ ],
+ "fp_12215": [
+  {
+   "category": "bag, wallet",
+   "color": "black",
+   "area_frac": 0.03427848927785924
+  },
+  {
+   "category": "dress",
+   "color": "grey",
+   "area_frac": 0.17935100119134897
+  }
+ ],
+ "fp_15559": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.021206549526862028
+  }
+ ],
+ "fp_18949": [
+  {
+   "category": "skirt",
+   "color": "black",
+   "area_frac": 0.05343006775442478
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "pink",
+   "area_frac": 0.03976107346976401
+  }
+ ],
+ "fp_11489": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.11307284541723667
+  },
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.15223821178180574
+  }
+ ],
+ "fp_12605": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "pink",
+   "area_frac": 0.028366403945427728
+  }
+ ],
+ "fp_15978": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.10508705521755163
+  }
+ ],
+ "fp_15871": [
+  {
+   "category": "dress",
+   "color": "maroon",
+   "area_frac": 0.10287985703812316
+  }
+ ],
+ "fp_20023": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.06291436978545888
+  },
+  {
+   "category": "pants",
+   "color": "white",
+   "area_frac": 0.056755857047079854
+  },
+  {
+   "category": "bag, wallet",
+   "color": "black",
+   "area_frac": 0.02224094904648391
+  }
+ ],
+ "fp_9390": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.042528367496339675
+  },
+  {
+   "category": "bag, wallet",
+   "color": "brown",
+   "area_frac": 0.0653467583272328
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.029229673773792094
+  }
+ ],
+ "fp_19845": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "pink",
+   "area_frac": 0.03176330298316252
+  },
+  {
+   "category": "bag, wallet",
+   "color": "brown",
+   "area_frac": 0.040133430179355785
+  }
+ ],
+ "fp_11972": [
+  {
+   "category": "dress",
+   "color": "pink",
+   "area_frac": 0.07475735848410088
+  }
+ ],
+ "fp_15619": [
+  {
+   "category": "skirt",
+   "color": "black",
+   "area_frac": 0.05035821631791483
+  }
+ ],
+ "fp_10905": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.031208038330078125
+  },
+  {
+   "category": "jacket",
+   "color": "red",
+   "area_frac": 0.03489557902018229
+  }
+ ],
+ "fp_10776": [
+  {
+   "category": "dress",
+   "color": "maroon",
+   "area_frac": 0.04807923616202346
+  }
+ ],
+ "fp_9711": [
+  {
+   "category": "dress",
+   "color": "orange",
+   "area_frac": 0.09320381131039532
+  },
+  {
+   "category": "ruffle",
+   "color": "orange",
+   "area_frac": 0.07419015373352855
+  }
+ ],
+ "fp_11091": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.028137925091911764
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "pink",
+   "area_frac": 0.02958840762867647
+  }
+ ],
+ "fp_13477": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.05017197870575221
+  },
+  {
+   "category": "shorts",
+   "color": "navy",
+   "area_frac": 0.028199322455752213
+  }
+ ],
+ "fp_8980": [
+  {
+   "category": "sleeve",
+   "color": "red",
+   "area_frac": 0.062339626099706745
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "red",
+   "area_frac": 0.15479947534824046
+  }
+ ],
+ "fp_17776": [
+  {
+   "category": "shirt, blouse",
+   "color": "white",
+   "area_frac": 0.024421211566617862
+  },
+  {
+   "category": "shorts",
+   "color": "navy",
+   "area_frac": 0.029162472547584188
+  },
+  {
+   "category": "bag, wallet",
+   "color": "navy",
+   "area_frac": 0.034680122163250365
+  }
+ ],
+ "fp_19480": [
+  {
+   "category": "pants",
+   "color": "white",
+   "area_frac": 0.052529911694729134
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "orange",
+   "area_frac": 0.022317956167642754
+  }
+ ],
+ "fp_11135": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.07156693527701778
+  }
+ ],
+ "fp_17509": [
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.03183421920821115
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.26823250778958946
+  }
+ ],
+ "fp_18406": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.08688251422540381
+  },
+  {
+   "category": "skirt",
+   "color": "yellow",
+   "area_frac": 0.09691916758443465
+  }
+ ],
+ "fp_13428": [
+  {
+   "category": "lapel",
+   "color": "grey",
+   "area_frac": 0.02228910832111437
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.046913661565249266
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.0258330851356305
+  },
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.15000830507697946
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.05122943777492669
+  },
+  {
+   "category": "hat",
+   "color": "black",
+   "area_frac": 0.029851024101906157
+  },
+  {
+   "category": "leg warmer",
+   "color": "black",
+   "area_frac": 0.06500441028225806
+  }
+ ],
+ "fp_9973": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.08074350679148311
+  }
+ ],
+ "fp_12246": [
+  {
+   "category": "dress",
+   "color": "black",
+   "area_frac": 0.0227203369140625
+  },
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.04533725314670139
+  }
+ ],
+ "fp_15201": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "maroon",
+   "area_frac": 0.09118831332478006
+  }
+ ],
+ "fp_10927": [
+  {
+   "category": "dress",
+   "color": "blue",
+   "area_frac": 0.036273139662756596
+  }
+ ],
+ "fp_18553": [
+  {
+   "category": "coat",
+   "color": "white",
+   "area_frac": 0.08502107771260997
+  }
+ ],
+ "fp_9640": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.04555477914222874
+  }
+ ],
+ "fp_18159": [
+  {
+   "category": "shoe",
+   "color": "black",
+   "area_frac": 0.020937385447214078
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.025626890120967742
+  },
+  {
+   "category": "coat",
+   "color": "black",
+   "area_frac": 0.14306211052052786
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.023039429068914957
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.025198749083577714
+  }
+ ],
+ "fp_15279": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.09141654465592972
+  }
+ ],
+ "fp_10216": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.028714940977306
+  }
+ ],
+ "fp_10206": [
+  {
+   "category": "bag, wallet",
+   "color": "red",
+   "area_frac": 0.04844123941458026
+  }
+ ],
+ "fp_20490": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.03930449276026393
+  }
+ ],
+ "fp_10775": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.04860331515762464
+  }
+ ],
+ "fp_10395": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.11255240789956011
+  },
+  {
+   "category": "shirt, blouse",
+   "color": "white",
+   "area_frac": 0.19604706973973607
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.053732416147360705
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.04358303931451613
+  }
+ ],
+ "fp_11321": [
+  {
+   "category": "jacket",
+   "color": "brown",
+   "area_frac": 0.05384430066079295
+  }
+ ],
+ "fp_12197": [
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.04233584585777126
+  }
+ ],
+ "fp_13585": [
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.04980900857300885
+  },
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.04505438790560472
+  },
+  {
+   "category": "lapel",
+   "color": "blue",
+   "area_frac": 0.0910723750921829
+  },
+  {
+   "category": "coat",
+   "color": "blue",
+   "area_frac": 0.3878753572087021
+  }
+ ],
+ "fp_15461": [
+  {
+   "category": "pants",
+   "color": "grey",
+   "area_frac": 0.059525923295454544
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.021883877840909092
+  }
+ ],
+ "fp_9347": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.13816068319281524
+  },
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.023682356579912023
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.05449991981304985
+  },
+  {
+   "category": "skirt",
+   "color": "blue",
+   "area_frac": 0.1454806062133431
+  }
+ ],
+ "fp_15407": [
+  {
+   "category": "coat",
+   "color": "black",
+   "area_frac": 0.14938302261613692
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.05293732808679707
+  }
+ ],
+ "fp_18204": [
+  {
+   "category": "shorts",
+   "color": "blue",
+   "area_frac": 0.027741750081380207
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "yellow",
+   "area_frac": 0.10799280802408855
+  }
+ ],
+ "fp_18418": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "grey",
+   "area_frac": 0.05869812637262079
+  }
+ ],
+ "fp_18179": [
+  {
+   "category": "pants",
+   "color": "green",
+   "area_frac": 0.03093784365835777
+  }
+ ],
+ "fp_10904": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.0371941569533762
+  },
+  {
+   "category": "jacket",
+   "color": "navy",
+   "area_frac": 0.043328811629153266
+  }
+ ],
+ "fp_12042": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.0269622802734375
+  }
+ ],
+ "fp_18374": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.06467793484237537
+  }
+ ],
+ "fp_17050": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.03399085998535156
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.021439552307128906
+  },
+  {
+   "category": "jacket",
+   "color": "beige",
+   "area_frac": 0.04855632781982422
+  }
+ ],
+ "fp_14452": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.07880086143695014
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.021538787573313782
+  }
+ ],
+ "fp_17401": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.03907968291788856
+  }
+ ],
+ "fp_16666": [
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.03199029737903226
+  },
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.030183227181085043
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.12091905700146628
+  },
+  {
+   "category": "jacket",
+   "color": "grey",
+   "area_frac": 0.16630057505498533
+  }
+ ],
+ "fp_20583": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "navy",
+   "area_frac": 0.032537286931818184
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.10036112765762463
+  }
+ ],
+ "fp_9914": [
+  {
+   "category": "shirt, blouse",
+   "color": "white",
+   "area_frac": 0.2539176885065886
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.038700757229136164
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.027186470534407026
+  }
+ ],
+ "fp_17378": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.021723503940615837
+  }
+ ],
+ "fp_15309": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "purple",
+   "area_frac": 0.06335914589442815
+  }
+ ],
+ "fp_19771": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "beige",
+   "area_frac": 0.0969609375
+  },
+  {
+   "category": "skirt",
+   "color": "black",
+   "area_frac": 0.163175
+  }
+ ],
+ "fp_15515": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.08114337921142578
+  },
+  {
+   "category": "jacket",
+   "color": "teal",
+   "area_frac": 0.03782367706298828
+  }
+ ],
+ "fp_19575": [
+  {
+   "category": "dress",
+   "color": "blue",
+   "area_frac": 0.09535980224609375
+  },
+  {
+   "category": "bag, wallet",
+   "color": "white",
+   "area_frac": 0.025608062744140625
+  }
+ ],
+ "fp_15729": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.029419898986816406
+  }
+ ],
+ "fp_19700": [
+  {
+   "category": "pants",
+   "color": "red",
+   "area_frac": 0.03366200899412628
+  },
+  {
+   "category": "bag, wallet",
+   "color": "black",
+   "area_frac": 0.04265900330396476
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "brown",
+   "area_frac": 0.02174106323421439
+  }
+ ],
+ "fp_11696": [
+  {
+   "category": "skirt",
+   "color": "grey",
+   "area_frac": 0.09224605560302734
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.12514781951904297
+  }
+ ],
+ "fp_18908": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.061123018067846605
+  },
+  {
+   "category": "jacket",
+   "color": "white",
+   "area_frac": 0.048010001843657814
+  }
+ ],
+ "fp_11065": [
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.05123249594560878
+  },
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.04510217845558882
+  },
+  {
+   "category": "jacket",
+   "color": "blue",
+   "area_frac": 0.19038095683632736
+  },
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.13313607160678642
+  }
+ ],
+ "fp_12360": [
+  {
+   "category": "dress",
+   "color": "navy",
+   "area_frac": 0.09237706801470588
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.029059914981617647
+  }
+ ],
+ "fp_19413": [
+  {
+   "category": "jumpsuit",
+   "color": "brown",
+   "area_frac": 0.10911369323730469
+  }
+ ],
+ "fp_17329": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.03588528103298611
+  }
+ ],
+ "fp_12526": [
+  {
+   "category": "bag, wallet",
+   "color": "white",
+   "area_frac": 0.03447752474340176
+  },
+  {
+   "category": "dress",
+   "color": "green",
+   "area_frac": 0.14728910832111436
+  }
+ ],
+ "fp_16041": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.18450543015332196
+  }
+ ],
+ "fp_15073": [
+  {
+   "category": "pants",
+   "color": "orange",
+   "area_frac": 0.02144857725439883
+  }
+ ],
+ "fp_8081": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.06686950951683748
+  },
+  {
+   "category": "bag, wallet",
+   "color": "beige",
+   "area_frac": 0.05016786008418741
+  },
+  {
+   "category": "jacket",
+   "color": "blue",
+   "area_frac": 0.0981910001830161
+  },
+  {
+   "category": "sleeve",
+   "color": "navy",
+   "area_frac": 0.02981589723645681
+  },
+  {
+   "category": "sleeve",
+   "color": "navy",
+   "area_frac": 0.021475796120058566
+  }
+ ],
+ "fp_10071": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "olive",
+   "area_frac": 0.0971951750366569
+  },
+  {
+   "category": "jacket",
+   "color": "grey",
+   "area_frac": 0.09837793255131964
+  },
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.03127577437683284
+  },
+  {
+   "category": "sleeve",
+   "color": "grey",
+   "area_frac": 0.03200318456744868
+  }
+ ],
+ "fp_12704": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "red",
+   "area_frac": 0.05712058327414773
+  },
+  {
+   "category": "skirt",
+   "color": "pink",
+   "area_frac": 0.11414545232599432
+  }
+ ],
+ "fp_15106": [
+  {
+   "category": "cardigan",
+   "color": "brown",
+   "area_frac": 0.05065441131591797
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.059665679931640625
+  }
+ ],
+ "fp_10716": [
+  {
+   "category": "pants",
+   "color": "white",
+   "area_frac": 0.03399210731304985
+  },
+  {
+   "category": "jacket",
+   "color": "white",
+   "area_frac": 0.1011873396260997
+  }
+ ],
+ "fp_12889": [
+  {
+   "category": "coat",
+   "color": "yellow",
+   "area_frac": 0.17426915322580644
+  }
+ ],
+ "fp_16743": [
+  {
+   "category": "dress",
+   "color": "white",
+   "area_frac": 0.23027401026392963
+  }
+ ],
+ "fp_17658": [
+  {
+   "category": "bag, wallet",
+   "color": "maroon",
+   "area_frac": 0.034680122163250365
+  }
+ ],
+ "fp_10913": [
+  {
+   "category": "dress",
+   "color": "teal",
+   "area_frac": 0.14698004583818394
+  }
+ ],
+ "fp_16027": [
+  {
+   "category": "shorts",
+   "color": "white",
+   "area_frac": 0.03143471636730205
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "red",
+   "area_frac": 0.11773448955278593
+  }
+ ],
+ "fp_15331": [
+  {
+   "category": "dress",
+   "color": "blue",
+   "area_frac": 0.08817944729136164
+  }
+ ],
+ "fp_10584": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.07004759668255132
+  }
+ ],
+ "fp_12554": [
+  {
+   "category": "tights, stockings",
+   "color": "black",
+   "area_frac": 0.03112240891959799
+  },
+  {
+   "category": "tights, stockings",
+   "color": "black",
+   "area_frac": 0.024782113693467337
+  },
+  {
+   "category": "dress",
+   "color": "teal",
+   "area_frac": 0.11889525753768844
+  }
+ ],
+ "fp_9548": [
+  {
+   "category": "sleeve",
+   "color": "blue",
+   "area_frac": 0.0265533357771261
+  },
+  {
+   "category": "coat",
+   "color": "blue",
+   "area_frac": 0.23219133751832843
+  },
+  {
+   "category": "bag, wallet",
+   "color": "maroon",
+   "area_frac": 0.02101900430718475
+  }
+ ],
+ "fp_9971": [
+  {
+   "category": "dress",
+   "color": "beige",
+   "area_frac": 0.10276482694892473
+  }
+ ],
+ "fp_18760": [
+  {
+   "category": "jacket",
+   "color": "orange",
+   "area_frac": 0.06551273826979472
+  }
+ ],
+ "fp_19133": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.027335171120058566
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.03619429447291362
+  }
+ ],
+ "fp_9992": [
+  {
+   "category": "shorts",
+   "color": "black",
+   "area_frac": 0.030727352914222874
+  }
+ ],
+ "fp_11298": [
+  {
+   "category": "skirt",
+   "color": "black",
+   "area_frac": 0.056685014204545456
+  },
+  {
+   "category": "jacket",
+   "color": "black",
+   "area_frac": 0.03182562774926686
+  }
+ ],
+ "fp_17131": [
+  {
+   "category": "dress",
+   "color": "navy",
+   "area_frac": 0.04630223607038123
+  },
+  {
+   "category": "bag, wallet",
+   "color": "navy",
+   "area_frac": 0.029936938691348974
+  }
+ ],
+ "fp_13482": [
+  {
+   "category": "bag, wallet",
+   "color": "black",
+   "area_frac": 0.06643632010630499
+  }
+ ],
+ "fp_16711": [
+  {
+   "category": "sleeve",
+   "color": "white",
+   "area_frac": 0.02674388885498047
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.0758962631225586
+  },
+  {
+   "category": "bag, wallet",
+   "color": "brown",
+   "area_frac": 0.03394508361816406
+  },
+  {
+   "category": "sweater",
+   "color": "white",
+   "area_frac": 0.13086605072021484
+  }
+ ],
+ "fp_11408": [
+  {
+   "category": "hat",
+   "color": "white",
+   "area_frac": 0.15967178344726562
+  },
+  {
+   "category": "jacket",
+   "color": "orange",
+   "area_frac": 0.23528385162353516
+  },
+  {
+   "category": "sleeve",
+   "color": "orange",
+   "area_frac": 0.05557823181152344
+  },
+  {
+   "category": "sleeve",
+   "color": "orange",
+   "area_frac": 0.02834320068359375
+  }
+ ],
+ "fp_17529": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.05513282395527859
+  },
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.07813502336876833
+  }
+ ],
+ "fp_12452": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "white",
+   "area_frac": 0.060380773460410556
+  },
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.06111534320014663
+  }
+ ],
+ "fp_10808": [
+  {
+   "category": "pants",
+   "color": "black",
+   "area_frac": 0.07967719024926687
+  }
+ ],
+ "fp_11217": [
+  {
+   "category": "skirt",
+   "color": "beige",
+   "area_frac": 0.053377302510997066
+  },
+  {
+   "category": "shirt, blouse",
+   "color": "white",
+   "area_frac": 0.0324127107771261
+  }
+ ],
+ "fp_13397": [
+  {
+   "category": "dress",
+   "color": "black",
+   "area_frac": 0.07980892595307917
+  }
+ ],
+ "fp_19875": [
+  {
+   "category": "coat",
+   "color": "beige",
+   "area_frac": 0.10083938553885631
+  },
+  {
+   "category": "shorts",
+   "color": "black",
+   "area_frac": 0.05759141312316716
+  },
+  {
+   "category": "bag, wallet",
+   "color": "white",
+   "area_frac": 0.026676480021994135
+  }
+ ],
+ "fp_19097": [
+  {
+   "category": "jacket",
+   "color": "blue",
+   "area_frac": 0.07609311995967742
+  },
+  {
+   "category": "shoe",
+   "color": "black",
+   "area_frac": 0.020361757697947215
+  }
+ ],
+ "fp_18328": [
+  {
+   "category": "shirt, blouse",
+   "color": "green",
+   "area_frac": 0.11312373991935484
+  },
+  {
+   "category": "skirt",
+   "color": "white",
+   "area_frac": 0.11985514800219942
+  }
+ ],
+ "fp_12836": [
+  {
+   "category": "ruffle",
+   "color": "orange",
+   "area_frac": 0.04576383797653959
+  }
+ ],
+ "fp_12831": [
+  {
+   "category": "sleeve",
+   "color": "brown",
+   "area_frac": 0.03670700833944281
+  },
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "brown",
+   "area_frac": 0.2829811789772727
+  },
+  {
+   "category": "pants",
+   "color": "white",
+   "area_frac": 0.06816606717375366
+  }
+ ],
+ "fp_16065": [
+  {
+   "category": "dress",
+   "color": "orange",
+   "area_frac": 0.10311182642961877
+  },
+  {
+   "category": "belt",
+   "color": "purple",
+   "area_frac": 0.024793518603372432
+  }
+ ],
+ "fp_12729": [
+  {
+   "category": "dress",
+   "color": "purple",
+   "area_frac": 0.08045471728372434
+  }
+ ],
+ "fp_15924": [
+  {
+   "category": "dress",
+   "color": "teal",
+   "area_frac": 0.08134822901392962
+  }
+ ],
+ "fp_19219": [
+  {
+   "category": "dress",
+   "color": "teal",
+   "area_frac": 0.05132108000366569
+  }
+ ],
+ "fp_9835": [
+  {
+   "category": "top, t-shirt, sweatshirt",
+   "color": "black",
+   "area_frac": 0.02492095857771261
+  }
+ ],
+ "fp_14983": [
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.02118653775659824
+  }
+ ],
+ "fp_10822": [
+  {
+   "category": "dress",
+   "color": "black",
+   "area_frac": 0.06387463343108504
+  }
+ ],
+ "fp_16926": [
+  {
+   "category": "dress",
+   "color": "red",
+   "area_frac": 0.15338188462243402
+  }
+ ],
+ "fp_12009": [
+  {
+   "category": "coat",
+   "color": "blue",
+   "area_frac": 0.021649830812101912
+  }
+ ],
+ "fp_12174": [
+  {
+   "category": "skirt",
+   "color": "black",
+   "area_frac": 0.080029296875
+  },
+  {
+   "category": "sleeve",
+   "color": "black",
+   "area_frac": 0.04040670955882353
+  }
+ ],
+ "fp_18282": [
+  {
+   "category": "dress",
+   "color": "blue",
+   "area_frac": 0.11157011776026393
+  }
+ ],
+ "fp_10533": [
+  {
+   "category": "dress",
+   "color": "grey",
+   "area_frac": 0.1524597346957478
+  }
+ ],
+ "fp_11381": [
+  {
+   "category": "pants",
+   "color": "blue",
+   "area_frac": 0.0448528396539028
+  }
+ ],
+ "fp_9014": [
+  {
+   "category": "shirt, blouse",
+   "color": "white",
+   "area_frac": 0.1251045294171554
+  }
+ ],
+ "fp_15676": [
+  {
+   "category": "pants",
+   "color": "navy",
+   "area_frac": 0.030602793630338732
+  }
+ ],
+ "fp_19676": [
+  {
+   "category": "sweater",
+   "color": "beige",
+   "area_frac": 0.02161897452346041
+  }
+ ],
+ "fp_18190": [
+  {
+   "category": "sleeve",
+   "color": "beige",
+   "area_frac": 0.03713940107979502
+  }
+ ],
+ "fp_20733": [
+  {
+   "category": "tights, stockings",
+   "color": "black",
+   "area_frac": 0.029312181622257055
+  }
+ ]
+}
