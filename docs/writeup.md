@@ -69,6 +69,8 @@ image                               "a red tie and a white shirt in a formal set
 
 Corpus: **1,455 images** (1,158 Fashionpedia + 297 Openverse), 4,510 garment regions, 3.06 regions/image.
 
+> **Read the numbers with this caveat.** Every result below was produced with the **rule-based fallback parser**, not the LLM parser. API credits ran out before the final run. The LLM path is the primary parser and carries the zero-shot claim, so these figures represent the system's *degraded* path — the floor, not the ceiling. All three systems were measured under identical conditions, so the comparison is fair; only the absolute values are conservative.
+
 ### Compositional — the headline (121 pairs)
 
 A pair counts as correct only if the image ranks **in** the top-5 for the correct phrasing **and out** for the swap. Both queries are literally the same bag of words (enforced by a test), so no word-frequency model can separate them.
