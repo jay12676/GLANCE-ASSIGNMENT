@@ -1,46 +1,29 @@
 # Multimodal Fashion & Context Retrieval
 
-**Glance ML Internship Assignment**
-
+Glance ML Internship Assignment
 Repository: https://github.com/jay12676/GLANCE-ASSIGNMENT
 
 ---
 
-## 1. The problem
+## The problem
 
-Retrieve images from natural language that describes *what* someone wears, *where* they are, and the *vibe* of the outfit.
+The task is to retrieve images from a description of what someone is wearing, where they are, and roughly what the outfit is going for.
 
-The brief names the failure mode to beat, and it is the right one. CLIP encodes an image into a single global vector. Colour is never attached to any particular garment, so **"a red shirt with blue pants" and "a blue shirt with red pants" are the same bag of words and score almost identically.** Everything below is built around fixing that.
+The brief points at the hard part, and it points at the right one. CLIP turns an image into a single vector. Nothing in that vector attaches a colour to a particular garment, so "a red shirt with blue pants" and "a blue shirt with red pants" are the same words in a different order and land in almost the same place. I built a test for exactly this and vanilla CLIP scores 2.5% on it. It is not badly tuned. It cannot represent the difference.
 
-Our measurement of the baseline: vanilla CLIP scores **2.5%** on a compositional test where the correct phrasing must rank an image in and the swapped phrasing must rank it out. It is close to blind to the distinction.
+Everything here follows from trying to fix that one thing.
 
----
+## Approaches I considered
 
-## 2. Approaches considered
+The obvious first move is to swap CLIP for FashionCLIP, which is fine-tuned on about 800k fashion pairs, then have an LLM split the query into slots and score each slot against the image. This is cheap and it does help — FashionCLIP knows what a peplum is and vanilla CLIP does not. But it does not fix the actual problem. The slots still get compared to one global image vector, so the swapped query still collides with the correct one. It is a better bag of words, not a binding mechanism. Worth doing if your queries are single-attribute and you care mostly about latency.
 
-**A. FashionCLIP + LLM query decomposition, late fusion.**
-Swap CLIP for FashionCLIP (fine-tuned on ~800k fashion pairs), split the query into slots, embed each slot, score as a weighted sum.
-*Good:* cheap, one model, immediately better fashion vocabulary.
-*Bad:* **doesn't fix compositionality.** Slots are still scored against one global image vector, so the swap still collides. It's a better bag of words, not a binding mechanism.
-*When to use:* when queries are single-attribute and latency matters most.
+The second option is to caption every image with a VLM and do text-to-text retrieval. Language binds colour to garment naturally, so compositionality comes for free, and it generalises well. The problem is that it is lossy in a way you cannot recover from: anything the captioner fails to mention is permanently invisible to search. It is also slow and expensive to index. Reasonable for a small corpus with open-ended queries and no segmenter available.
 
-**B. Region-grounded compositional retrieval.**
-Segment garments, build a structured record per image — `[(shirt, blue, emb), (pants, red, emb)]` — measuring each colour from that garment's own pixels. Bind query slots to regions.
-*Good:* genuinely fixes binding.
-*Bad:* heavy indexing; quality is capped by the segmenter.
-*When to use:* when compositional precision is the product.
+The third option, and the one I built, is to stop treating the image as one thing. Segment the garments, and for each one store what it is, what colour it actually is, and an embedding — so an image becomes `[(shirt, blue, ...), (pants, red, ...)]` rather than a single vector. Then a query slot can be matched against a specific garment. This genuinely fixes binding. The costs are real: indexing is much heavier, and the segmenter becomes a ceiling on everything downstream.
 
-**C. Caption-and-embed.**
-VLM writes a dense caption per image; retrieve text-to-text.
-*Good:* language handles binding naturally; very zero-shot.
-*Bad:* lossy and expensive — whatever the captioner omits is permanently unsearchable.
-*When to use:* small corpora, open-ended queries, no segmenter available.
+I ended up combining the first and third. Region matching is expensive, so it cannot run over the whole corpus. FashionCLIP retrieves a shortlist, and the region logic reranks it. Captions are stored as an extra signal but are not the index, for the lossiness reason above.
 
-**Chosen: B as a reranker on top of A**, with C's captions kept as an auxiliary signal rather than the index.
-
----
-
-## 3. Chosen architecture
+## What I built
 
 ```
 INDEX TIME                          QUERY TIME
@@ -55,118 +38,118 @@ image                               "a red tie and a white shirt in a formal set
   └─→ Qdrant (named vectors)
 ```
 
-**Stage 1 — recall.** FashionCLIP text embedding → ANN over the whole corpus → top-100. Sublinear; the only stage whose cost grows with the corpus.
+Stage one embeds the query with FashionCLIP and pulls the nearest 100 images. This is an ANN lookup, so it is sublinear, and it is the only part whose cost grows with the corpus.
 
-**Stage 2 — compositional rerank.** Hungarian matching assigns each query slot to at most one region. A "red shirt" slot scores only if a region that *is* a shirt is *also* red. One-to-one matters: without it a single red shirt would satisfy both "red shirt" and "red tie" in one query.
+Stage two does the work. The query gets parsed into typed slots, and each slot is assigned to at most one region using Hungarian matching. A "red shirt" slot only scores if there is a region that is a shirt and whose own pixels are red. The assignment has to be one-to-one — otherwise a single red shirt would happily satisfy both "red shirt" and "red tie" in the same query, which is the same class of mistake I was trying to fix in the first place.
 
-**Why this split:** Stage 2 is the expensive, interesting part, and it only ever touches 100 candidates — so its cost is constant whether the corpus holds 1k images or 1M.
+The split matters for a practical reason. Stage two only ever sees 100 candidates regardless of how big the corpus gets, so the expensive part has a fixed cost. There is a test that enforces this.
 
-**The mechanism that makes it work** is measuring colour from the garment's *own pixels*, in LAB space (where Euclidean distance approximates perceptual difference), rather than inferring it from a global vector.
+The detail that makes any of it work is how colour is measured. It comes from the garment's own pixels, clustered in LAB space, where euclidean distance roughly tracks how different two colours look to a person. Not from a global vector, and not from the words in the filename.
 
----
+## Results
 
-## 4. Results
+The corpus is 1,455 images — 1,158 from Fashionpedia plus 297 from Openverse — giving 4,510 garment regions, about 3 per image.
 
-Corpus: **1,455 images** (1,158 Fashionpedia + 297 Openverse), 4,510 garment regions, 3.06 regions/image.
+One caveat up front, because it qualifies every number below. These runs used the rule-based fallback parser rather than the LLM one, because my API credits ran out before the final run. The LLM parser is the primary path, so what follows is the system's degraded path — a floor rather than a ceiling. All three systems were measured identically, so the comparison is still fair; only the absolute numbers are pessimistic.
 
-> **Read the numbers with this caveat.** Every result below was produced with the **rule-based fallback parser**, not the LLM parser. API credits ran out before the final run. The LLM path is the primary parser and carries the zero-shot claim, so these figures represent the system's *degraded* path — the floor, not the ceiling. All three systems were measured under identical conditions, so the comparison is fair; only the absolute values are conservative.
+### Compositional retrieval
 
-### Compositional — the headline (121 pairs)
-
-A pair counts as correct only if the image ranks **in** the top-5 for the correct phrasing **and out** for the swap. Both queries are literally the same bag of words (enforced by a test), so no word-frequency model can separate them.
+This is the test I care about. For an image with a red shirt and blue pants, I ask for both "a red shirt and blue pants" and the swap. A pair only counts if the image ranks in the top 5 for the correct phrasing and out of the top 5 for the swap. Both queries contain identical words — there is a test asserting this — so nothing that works on word frequency can tell them apart. 121 pairs.
 
 | System | Accuracy | Correct-hit | Swap-reject |
 |---|---|---|---|
 | Vanilla CLIP | 0.025 | 0.289 | 0.711 |
 | FashionCLIP only | 0.083 | 0.306 | 0.760 |
-| **Full pipeline** | **0.256** | **0.364** | **0.893** |
+| Full pipeline | 0.256 | 0.364 | 0.893 |
 
-**10.3× over vanilla CLIP; 3.1× over FashionCLIP alone.**
+That is 10.3× vanilla CLIP and 3.1× FashionCLIP on its own.
 
-The swap-reject column is the cleanest evidence. Vanilla CLIP fails to reject the swapped phrasing 29% of the time — not because it's poorly tuned, but because it *cannot represent the difference*. Domain adaptation (FashionCLIP) barely helps: 0.711 → 0.760. Binding is what moves it: → 0.893.
+The swap-reject column is the one that tells the story. Vanilla CLIP fails to reject the swapped phrasing 29% of the time. Throwing a domain-adapted encoder at it barely moves that — 0.711 to 0.760 — which is the point: the problem was never fashion vocabulary. Binding is what moves it, to 0.893.
 
-### Attribute queries (75)
+### Attribute queries
 
 | System | P@5 | P@10 | MRR |
 |---|---|---|---|
 | Vanilla CLIP | 0.179 | 0.123 | 0.383 |
 | FashionCLIP only | 0.181 | 0.137 | 0.406 |
-| **Full pipeline** | **0.192** | **0.149** | **0.418** |
+| Full pipeline | 0.192 | 0.149 | 0.418 |
 
-Modest, and honestly so. **Binding only helps when there is something to bind** — a single-garment query has no composition to get wrong. Reporting a small gain here is more useful than dressing it up.
+The gains here are small, and they should be. Binding only helps when there is something to bind, and "a blue shirt" has no composition to get wrong. I would rather report a small honest number than find a way to make this table look better.
 
 ### The five graded queries
 
-Qualitatively strong on four of five (see `outputs/figures/`). "A person in a bright yellow raincoat" returns a literal yellow raincoat at #1, with 4/5 yellow outerwear.
+Four of the five work well; the grids are in `outputs/figures/`. "A person in a bright yellow raincoat" returns an actual yellow raincoat at rank 1, and four of the top five are yellow outerwear.
 
-**"A red tie and a white shirt in a formal setting" fails — and the diagnosis matters more than the failure.** Of 4,510 indexed regions, **2 are ties and none are red.** Ties occupy 0.6–1.2% of an image, so the 0.5% area filter drops most before indexing; re-segmenting 25 office images at a 10× lower threshold surfaced exactly one tie (black). **The query is unanswerable by this corpus, not by the algorithm.** The system correctly returns white shirts in formal settings.
+The fifth — "a red tie and a white shirt in a formal setting" — does not, and the reason is worth more than the failure. Out of 4,510 indexed regions, 2 are ties, and none of them are red. Ties take up between 0.6% and 1.2% of an image, so my 0.5% minimum area filter drops most of them before they ever reach the index. I re-segmented 25 office images at a threshold ten times lower to check whether the filter was the culprit, and found exactly one more tie. It was black.
 
----
+So the query is unanswerable given this corpus, and that is a data problem rather than an algorithm problem. The system does the sensible thing with what it has and returns white shirts in formal settings.
 
-## 5. What the data actually taught us
+## What the data turned out to be
 
-Three findings changed the design, and each was found by checking rather than assuming:
+Three things I only found by checking, each of which changed the design.
 
-1. **Fashionpedia has no colour labels.** None of its 294 attributes is a colour — the ontology covers silhouette, neckline, length, pattern, material, and 153 garment nicknames. The obvious plan ("derive colour ground truth from the annotations") is impossible. Colour ground truth therefore comes from a VLM over **ground-truth mask crops**, deliberately independent of the retrieval path (LAB over **predicted** masks). Different masks, different mechanism — so the benchmark does not grade the colour extractor against itself.
+Fashionpedia has no colour labels. Not few — none. All 294 attributes describe silhouette, neckline, length, pattern, material, and 153 garment nicknames, and not one of them is a colour. This kills the obvious plan of reading colour ground truth off the annotations. So colour ground truth comes from a VLM run over ground-truth mask crops instead. That keeps it independent of the retrieval path, which derives colour from LAB clustering over predicted masks — different masks, different mechanism. Otherwise I would have been grading my colour extractor against itself and the numbers would have meant nothing.
 
-2. **3.3% of Fashionpedia annotations are RLE, not polygons** (286 of 8,781), and `iscrowd` is `0` on every one, so the flag cannot distinguish them. Decoding them as polygons silently corrupts those masks.
+286 of the 8,781 annotations are RLE-encoded rather than polygons, and `iscrowd` is 0 on every single one of them, so the flag gives you no warning. Decoding them as polygons does not crash. It just silently produces garbage masks for 3.3% of the data.
 
-3. **The dataset the brief links cannot answer the queries the brief grades.** Fashionpedia is studio/runway imagery; two of the five queries are location-based. Hence the Openverse blend. First attempt: only 47% of context images contained a person and the "home" bucket was 0/8 — 57 of 75 images were empty real-estate listings from one seller. Fixing the queries (people-first, not place-first) and adding per-creator caps took it to **91% / 5-of-8**.
+And the dataset the brief links cannot answer the queries the brief grades. Fashionpedia is studio and runway imagery; two of the five queries are about location. That is why I blended in Openverse. My first attempt at that was bad in an instructive way — only 47% of the context images had a person in them, and the "home" bucket had none at all, because 57 of its 75 images were empty house listings from a single estate agent. The queries were place-first ("person relaxing at home living room"), and Openverse ranks on tags, where a photo of a sofa beats a photo of someone sitting on one. Rewriting them people-first and capping how many images any one uploader could contribute took it to 91%, and home to 5 of 8.
 
----
+## Where it falls short
 
-## 6. Limitations
+The segmenter caps everything downstream. 15 out of 400 images produce no regions at all and fall back to recall only.
 
-- **Segmentation quality caps everything downstream.** 15/400 images yield zero regions and fall back to recall-only.
-- **Heavy shading breaks colour naming.** At 35% brightness a red garment reads as maroon — chroma collapses with lightness in sRGB, so no L\* weighting rescues it. Handled by neighbour credit in scoring rather than pretended away.
-- **Region crops blank non-garment pixels to black**, so dark clothing carries less embedding signal than light.
-- **Weights are fixed constants, not learned.**
-- **These numbers used the rule-based parser.** API credits ran out before the final run, so the LLM parser — the primary path and the zero-shot story — is not exercised in the table above. Expect the numbers to improve.
-- **The labeller is unvalidated.** `validate_labeller()` emits a 100-crop worksheet; until someone fills it in, every colour metric is bounded by an unmeasured error rate. Stated rather than hidden.
+Colour naming breaks under heavy shading. At 35% brightness a red garment reads as maroon, because in sRGB chroma collapses along with lightness, so no amount of weighting the lightness channel rescues it. I handle this by giving neighbouring colours partial credit in scoring rather than pretending it does not happen.
 
----
+Region crops blank out non-garment pixels to black, which means dark clothing carries less signal than light clothing. It is still better than leaving the background in and letting the room leak into the garment's embedding.
 
-## 7. Future work
+The scoring weights are constants I chose once. They are not learned.
 
-### Adding locations (cities, places) and weather
+The colour labeller is itself a model and I have not measured how often it is wrong. There is a `validate_labeller()` that emits a 100-crop worksheet for hand-checking; until someone fills it in, every colour metric here is bounded by an error rate I do not know. I would rather say that than quietly not mention it.
 
-The architecture already anticipates this: **scene is a slot with its own prompt set**, so a new axis is a new prompt list plus a payload field — not a new architecture.
+## Future work
 
-- **Weather** ("raincoat in the rain"): add `WEATHER_LABELS = ["rain", "snow", "bright sun", "overcast"]` and tag zero-shot exactly as scene is tagged. Add a `W_WEATHER` term to `final_score`, which already drops and renormalises terms the query doesn't constrain.
-- **Cities/places**: two sources, and prefer the visual one. Geo metadata is tempting but sparse in practice (we measured 31% lat/long fill on the Unsplash dataset, 5% landmark). A zero-shot visual read over landmark prompts beats trusting EXIF. Store `city`/`country` as filterable payload so Qdrant applies them *during* HNSW traversal rather than post-hoc.
-- **The general shape**: any new axis that can be expressed as a text prompt is a config change. That is the payoff of keeping scene zero-shot instead of training a classifier.
+### Locations and weather
 
-### Improving precision
+This is the part the architecture already handles, more or less by accident of keeping scene zero-shot instead of training a classifier. Scene is just a slot with a set of text prompts behind it, so a new axis is a new prompt list plus a payload field.
 
-Ranked by expected value:
+Weather is the easy case: add `WEATHER_LABELS = ["rain", "snow", "bright sun", "overcast"]`, tag it exactly the way scene is tagged, and add a weather term to the final score, which already drops and renormalises terms the query does not mention. "A raincoat in the rain" then works without touching the retrieval logic.
 
-1. **Fix the corpus before the model.** The red-tie failure is a data gap, not an algorithm gap. Source garment-balanced images (ties, raincoats) and re-measure. Highest leverage, lowest effort.
-2. **Learn the scoring weights** on a held-out split instead of fixing `W_RECALL/W_BINDING/W_SCENE/W_FORMALITY` by hand.
-3. **Segment better.** It caps everything. Try a stronger segmenter and measure the ceiling it lifts.
-4. **Hard-negative mining over swapped pairs** — we already generate them for evaluation; the same pairs are training data for a learned reranker.
-5. **Per-material colour calibration.** Satin, denim, and wool of the "same" colour land in different LAB neighbourhoods.
-6. **Validate the labeller** and report the bound. Cheap, and it makes every other number trustworthy.
+Cities and places have two possible sources and I would trust the visual one. Geo metadata is the obvious choice and it is unreliable in practice — when I looked at the Unsplash dataset while sourcing images, only 31% of rows had coordinates and 5% had a landmark. A zero-shot read over landmark prompts will beat trusting EXIF that is mostly absent. Store city and country as filterable payload so Qdrant applies them during graph traversal rather than filtering afterwards, which is one of the reasons I picked it.
 
-### Scalability to 1M images
+The general shape: anything expressible as a text prompt is a config change, not an architecture change.
 
-The retrieval logic is unchanged. Stage 1 is ANN (sublinear). Stage 2 is O(RECALL_K) — **constant** in corpus size; a test enforces that Stage 2 never sees more than `recall_k` candidates.
+### Precision
 
-What changes is deployment, not design:
-- Qdrant **server** instead of local mode (local is single-process — we deadlocked on its lock during development, which is exactly the constraint that forces this).
-- Quantised vectors (1M × 512 × 4B ≈ 2GB at fp32).
-- Batched, distributed offline indexing — indexing is embarrassingly parallel; ours ran at ~1.2s/image on one laptop GPU.
-- Region points scale ~3× image count (4,510 regions per 1,455 images), so budget ~3M region points at 1M images.
+In the order I would actually do them:
 
----
+Fix the corpus before touching the model. The red-tie failure is a missing-data problem, and no amount of tuning fixes an image that is not there. Sourcing garment-balanced images is the highest-leverage and lowest-effort thing on this list.
 
-## 8. Engineering notes
+Learn the scoring weights on a held-out split instead of picking them by hand.
 
-Logic is separated from data throughout: no module hardcodes a path, a query, or a corpus assumption. `color.py`, `score.py`, `metrics.py` and the rule parser are **pure functions** — they test in milliseconds without a GPU or an API key.
+Improve segmentation, since it bounds everything else. Worth measuring what ceiling a stronger segmenter lifts before investing anywhere downstream.
 
-**~100 tests, many of them regressions for bugs that degraded results silently rather than crashing.** A sample, because the class of bug is the point:
+Mine hard negatives from the swapped pairs. I already generate them for evaluation, and they are exactly the training signal a learned reranker wants.
 
-- **Shaded garments lost their colour.** K-means split one shaded garment across clusters and reported the largest *cluster*, so a monochrome garment scored ~1/k confidence and fell below the "colour-agnostic" threshold — discarded. A shaded red garment came out `maroon @ 0.34`, under the 0.35 cutoff. Fixed by aggregating share per *anchor* and downweighting L\*: now `red @ 0.70`.
-- **Confident neighbours scored worse than knowing nothing.** `_NEIGHBOUR_CREDIT (0.45) < _UNSURE_CREDIT (0.5)` punished the model for information.
-- **The API-failure/abstention conflation.** `label_crop` swallowed every exception as `None` — which also means "no dominant colour". When OpenRouter returned 402, it wrote **2,042 false abstentions** and silently cut ground truth from 751 regions to 127. No error, no crash, just quietly wrong numbers. Now it raises, never caches a failure, and refuses to write ground truth if >20% of calls fail.
+Calibrate colour per material — satin, denim and wool of nominally the same colour sit in noticeably different parts of LAB space.
 
-That last one is the lesson of the project in miniature: **in an ML pipeline the dangerous failures don't crash — they return a plausible number.**
+Validate the labeller and publish the bound. Cheap, and it makes every other number here worth more.
+
+### Scaling to a million images
+
+The retrieval logic does not change. Stage one is ANN and sublinear. Stage two is fixed at 100 candidates regardless of corpus size, and there is a test that enforces it.
+
+What changes is deployment. Qdrant would move from local mode to a server — local mode is single-process, and I deadlocked on its lock during development, which is a fairly direct demonstration of why. Vectors would want quantising, since a million 512-dimensional float32 vectors is about 2GB. Indexing is embarrassingly parallel and ran at roughly 1.2 seconds per image on one laptop GPU, so it batches out across machines without any cleverness. Region points scale at roughly 3× the image count, so a million images means budgeting for about 3 million region points.
+
+## Notes on the code
+
+Logic is kept separate from data throughout — no module hardcodes a path, a query, or an assumption about the corpus. The four pieces carrying the actual ML logic (colour naming, the binding score, the metrics, and the rule parser) are pure functions, so they test in milliseconds without a GPU or an API key.
+
+There are about 100 tests, and a lot of them are regressions for bugs that did not crash. That is the thing I would take away from building this. Three examples:
+
+Shaded garments were losing their colour entirely. K-means splits a shaded garment across several clusters, and I was reporting the biggest cluster, so a garment that was obviously one colour scored about 1/k confidence and fell below the threshold where the system treats a region as colour-agnostic. A shaded red garment came out as maroon at 0.34 confidence, just under the 0.35 cutoff, and got discarded. Aggregating by colour anchor instead of by cluster, and down-weighting lightness, gets it to red at 0.70.
+
+The scoring function was punishing the model for knowing things. Neighbour credit was set to 0.45 and abstention to 0.5, which meant a region confidently identified as navy scored worse against a "blue" query than a region we could not identify at all.
+
+And the one that actually cost me results: the colour labeller caught every exception and returned `None`. But `None` already meant something — "this garment is patterned, no dominant colour". So when OpenRouter started returning 402 for insufficient credits, every failed call was silently recorded as a legitimate abstention. It wrote 2,042 false labels and cut the ground truth from 751 regions to 127. Nothing raised, nothing crashed, the numbers just quietly got smaller and stayed believable. It now raises on failure, never caches one, and refuses to write ground truth at all if more than 20% of calls fail.
+
+That is the pattern worth internalising. In a pipeline like this the dangerous failures do not announce themselves — they hand you a plausible number and let you build on it.
